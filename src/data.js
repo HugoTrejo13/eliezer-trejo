@@ -11,7 +11,7 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/hugo-eliezer-trejo',
   github: 'https://github.com/HugoTrejo13',
   repo: 'https://github.com/HugoTrejo13/eliezer-trejo',
-  cv: '/Hugo_Eliezer_Trejo_CV.pdf',
+  credly: 'https://www.credly.com/users/hugo-eliezer-trejo/badges',
 }
 
 export const nav = [

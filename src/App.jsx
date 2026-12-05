@@ -305,7 +305,7 @@ function Hero({ onCollect, superMode }) {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href="#projects" className="rounded-xl bg-gold px-5 py-3 font-semibold text-bg transition hover:brightness-110">View projects</a>
             <a href="#contact" className="rounded-xl border border-line px-5 py-3 font-semibold transition hover:border-grass hover:text-grass">Contact me</a>
-            <a href={profile.cv} download className="py-3 text-sm font-medium sm:px-2 text-muted underline-offset-4 hover:text-ink hover:underline">Download CV</a>
+            <a href={profile.credly} target="_blank" rel="noreferrer" className="py-3 text-sm font-medium sm:px-2 text-muted underline-offset-4 hover:text-ink hover:underline">Credly badges</a>
           </div>
         </div>
       </div>
