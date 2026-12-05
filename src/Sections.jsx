@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { about, achievements, education, experience, profile, projects, stack } from './data.js'
+import { useContent } from './i18n.js'
 
 const Goal = lazy(() => import('./Goal.jsx'))
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY
@@ -93,9 +93,10 @@ const Section = ({ id, children, className = '' }) => (
 // --- About ---
 
 function About() {
+  const { about, ui } = useContent()
   return (
     <Section id="about">
-      <Heading zone="ABOUT ZONE · ACT 1" title="Overview." />
+      <Heading zone="ABOUT ZONE · ACT 1" title={ui.titles.about} />
       {about.summary.map((p) => (
         <p key={p.slice(0, 20)} ref={reveal} className="reveal mt-5 max-w-3xl leading-relaxed text-muted">
           {p}
@@ -134,6 +135,9 @@ function StarPost({ on }) {
   )
 }
 
+// **texto** en data.js = negritas (las métricas del CV)
+const rich = (text) => text.split('**').map((part, i) => (i % 2 ? <strong key={i} className="font-semibold text-ink">{part}</strong> : part))
+
 function Job({ job, index }) {
   const ref = useRef()
   const seen = useSeen(ref)
@@ -142,10 +146,11 @@ function Job({ job, index }) {
     <div ref={reveal} className="reveal rounded-2xl border-b-4 border-gold bg-surface p-6 shadow-lg shadow-black/20">
       <h3 className="text-xl font-bold">{job.title}</h3>
       <p className="mt-1 font-medium text-grass">{job.org}</p>
+      <p className="mt-1 text-sm text-muted">{job.place}</p>
       <p className="mt-1 text-sm text-muted md:hidden">{job.date}</p>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink/85 marker:text-gold">
         {job.points.map((p) => (
-          <li key={p.slice(0, 24)}>{p}</li>
+          <li key={p.slice(0, 24)}>{rich(p)}</li>
         ))}
       </ul>
     </div>
@@ -163,9 +168,10 @@ function Job({ job, index }) {
 }
 
 function Experience() {
+  const { experience, ui } = useContent()
   return (
     <Section id="experience">
-      <Heading zone="WORK ZONE · ACT 2" title="Experience." center />
+      <Heading zone="WORK ZONE · ACT 2" title={ui.titles.experience} center />
       <ol className="relative mt-14 space-y-12">
         <span className="absolute top-2 bottom-0 left-5 w-[3px] -translate-x-1/2 rounded bg-gradient-to-b from-gold via-line to-transparent md:left-1/2" aria-hidden="true" />
         {experience.map((job, i) => (
@@ -179,11 +185,12 @@ function Experience() {
 // --- Education: panel como el de César ---
 
 function Education() {
+  const { education, ui } = useContent()
   return (
     <Section id="education">
       <div ref={reveal} className="reveal grid items-center gap-10 rounded-3xl border border-line bg-surface/60 p-6 sm:p-10 lg:grid-cols-[1fr_1.4fr]">
-        <Heading zone="SCHOOL ZONE · ACT 3" title="Education.">
-          Where I'm learning the fundamentals, between work and side projects.
+        <Heading zone="SCHOOL ZONE · ACT 3" title={ui.titles.education}>
+          {ui.educationIntro}
         </Heading>
         <ul className="grid gap-5">
           {education.map((e) => (
@@ -218,9 +225,10 @@ function Education() {
 // --- Stack: monitores de item ---
 
 function Stack() {
+  const { stack, ui } = useContent()
   return (
     <Section id="stack">
-      <Heading zone="TECH ZONE" title="Stack." center />
+      <Heading zone="TECH ZONE" title={ui.titles.stack} center />
       <ul className="mt-14 grid grid-cols-3 justify-items-center gap-x-4 gap-y-10 sm:grid-cols-5 lg:grid-cols-7">
         {stack.map((t, i) => (
           <li key={t.name} ref={reveal} style={{ '--i': (i % 7) * 0.5 }} className="reveal monitor flex flex-col items-center gap-3 text-center">
@@ -254,36 +262,37 @@ function Node({ x, y, w = 64, h = 26, label, mine, small }) {
 }
 
 const DIAGRAMS = {
-  // MonPoint: navegador → gateway → 6 servicios con su Mongo, unidos por eventos en RabbitMQ
-  monpoint: () => {
+  // MonPoint: navegador → gateway → 6 servicios con su Mongo, unidos por eventos en RabbitMQ. Míos: auth y reports
+  monpoint: ({ ui }) => {
     const services = ['auth', 'stock', 'sales', 'clients', 'reports', 'alerts']
+    const mine = ['auth', 'reports']
     return (
       <>
-        <Node x={12} y={14} label="Browser" />
+        <Node x={12} y={14} w={72} label={ui.browser} />
         <Node x={128} y={14} label="Gateway" mine />
         <Node x={244} y={14} label="Eureka" mine />
-        <path d="M76 27h52" stroke="#8e97b5" strokeWidth="1.5" />
+        <path d="M84 27h44" stroke="#8e97b5" strokeWidth="1.5" />
         <path d="M160 40v20M34 60h252" stroke="#8e97b5" strokeWidth="1.2" strokeDasharray="3 3" />
         {services.map((s, i) => {
           const x = 12 + i * 50
           return (
             <g key={s}>
-              <path d={`M${x + 22} 60v18M${x + 22} 112v38`} stroke={i ? '#8e97b5' : '#ffc93c'} strokeWidth="1.2" />
-              <Node x={x} y={78} w={44} h={34} label={s} mine={i === 0} small />
+              <path d={`M${x + 22} 60v18M${x + 22} 112v38`} stroke={mine.includes(s) ? '#ffc93c' : '#8e97b5'} strokeWidth="1.2" />
+              <Node x={x} y={78} w={44} h={34} label={s} mine={mine.includes(s)} small />
             </g>
           )
         })}
         <rect x="12" y="150" width="296" height="18" rx="9" fill="rgba(47,107,255,0.25)" stroke="#2f6bff" />
         <text x="160" y="162.5" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#cfdcff">
-          RabbitMQ · events · MongoDB per service
+          {ui.bus}
         </text>
         <rect x="134" y="180" width="8" height="8" rx="2" {...MINE} />
-        <text x="148" y="187.5" fontSize="8.5" fill="#ffe08a">my part</text>
+        <text x="148" y="187.5" fontSize="8.5" fill="#ffe08a">{ui.myPart}</text>
       </>
     )
   },
-  // SEA: navegador → gateway → 3 servicios; mi arreglo es la consulta de Academic Structure a Auth
-  sea: () => (
+  // SEA: navegador → gateway → 3 servicios; míos: Evidence Manager y la consulta de Academic Structure a Auth
+  sea: ({ ui }) => (
     <>
       <Node x={12} y={14} w={70} label="React 19" />
       <Node x={125} y={14} w={70} label="Gateway" />
@@ -293,20 +302,23 @@ const DIAGRAMS = {
       <path d="M160 40v16M62 56h196M62 56v14M160 56v14M258 56v14" stroke="#8e97b5" strokeWidth="1.2" strokeDasharray="3 3" />
       <Node x={20} y={70} w={84} h={34} label="Auth & Roles" small />
       <Node x={118} y={70} w={84} h={34} label="Academic" small />
-      <Node x={216} y={70} w={84} h={34} label="Evidence" small />
+      <Node x={216} y={70} w={84} h={34} label="Evidence" mine small />
       <path d="M160 104v18H62v-14" stroke="#ffc93c" strokeWidth="2" fill="none" />
       <path d="M58 112l4-6 4 6" stroke="#ffc93c" strokeWidth="2" fill="none" />
       <text x="111" y="136" textAnchor="middle" fontSize="9" fontWeight="600" fill="#ffe08a">
-        post check · my fix
+        {ui.myFix}
       </text>
       <path d="M30 104v46M258 104v46" stroke="#8e97b5" strokeWidth="1.2" />
       <Node x={12} y={150} w={92} label="SIIAU · SOAP" small />
-      <Node x={216} y={150} w={92} label="PDF evidence" small />
+      <Node x={216} y={150} w={92} label={ui.pdfEvidence} small />
+      <rect x="134" y="182" width="8" height="8" rx="2" {...MINE} />
+      <text x="148" y="189.5" fontSize="8.5" fill="#ffe08a">{ui.myPart}</text>
     </>
   ),
 }
 
 function Cover({ item, big }) {
+  const { ui } = useContent()
   const c = item.cover
   const shape = big ? 'aspect-video' : 'aspect-[16/10]'
   if (c.src) {
@@ -315,8 +327,8 @@ function Cover({ item, big }) {
   if (c.diagram) {
     const Diagram = DIAGRAMS[c.diagram]
     return (
-      <svg viewBox="0 0 320 200" className={`${shape} w-full bg-[#0b1126]`} role="img" aria-label={`${item.name} architecture diagram`}>
-        <Diagram />
+      <svg viewBox="0 0 320 200" className={`${shape} w-full bg-[#0b1126]`} role="img" aria-label={ui.diagram(item.name)}>
+        <Diagram ui={ui} />
       </svg>
     )
   }
@@ -335,6 +347,7 @@ function Cover({ item, big }) {
 const TAG_COLORS = ['#3ddc6a', '#7aa7ff', '#ffc93c', '#ff8fc4']
 
 function Card({ item, index, onOpen }) {
+  const { ui } = useContent()
   return (
     <article ref={reveal} style={{ '--i': index % 3 }} className="reveal group relative flex flex-col rounded-2xl border border-line bg-surface p-4 transition duration-200 hover:-translate-y-1 hover:border-gold/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold">
       <div className="relative overflow-hidden rounded-xl">
@@ -346,7 +359,7 @@ function Card({ item, index, onOpen }) {
             href={item.links.code}
             target="_blank"
             rel="noreferrer"
-            aria-label={`${item.name} source code on GitHub`}
+            aria-label={ui.sourceCode(item.name)}
             className="absolute right-3 bottom-3 z-10 grid size-10 place-items-center rounded-full bg-bg/85 text-ink transition hover:text-gold"
           >
             <Icon name="github" />
@@ -372,10 +385,11 @@ function Card({ item, index, onOpen }) {
 }
 
 function Projects({ onOpen }) {
+  const { projects, ui } = useContent()
   return (
     <Section id="projects">
-      <Heading zone="PROJECT ZONE" title="Projects.">
-        Code I have written: microservices, full-stack apps and this site. Some repositories are private or belong to a team; each card says what part was mine. Open a card to see how it works.
+      <Heading zone="PROJECT ZONE" title={ui.titles.projects}>
+        {ui.projectsIntro}
       </Heading>
       <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((p, i) => (
@@ -387,10 +401,11 @@ function Projects({ onOpen }) {
 }
 
 function Achievements({ onOpen }) {
+  const { achievements, ui } = useContent()
   return (
     <Section id="achievements">
-      <Heading zone="ACHIEVEMENT ZONE" title="Achievements.">
-        Challenges and hackathons where I built something and presented it. Open a card for the story.
+      <Heading zone="ACHIEVEMENT ZONE" title={ui.titles.achievements}>
+        {ui.achievementsIntro}
       </Heading>
       <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {achievements.map((a, i) => (
@@ -404,6 +419,7 @@ function Achievements({ onOpen }) {
 // --- Pop-up de detalle: <dialog> nativo (Esc, foco y clic fuera) ---
 
 function Gallery({ item }) {
+  const { ui } = useContent()
   const track = useRef()
   const [index, setIndex] = useState(0)
   const photos = item.photos
@@ -435,7 +451,7 @@ function Gallery({ item }) {
               key={icon}
               type="button"
               onClick={() => go(step)}
-              aria-label={step < 0 ? 'Previous photo' : 'Next photo'}
+              aria-label={step < 0 ? ui.prevPhoto : ui.nextPhoto}
               className={`absolute top-1/2 ${side} hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-bg/80 text-ink transition hover:text-gold sm:grid`}
             >
               <Icon name={icon} />
@@ -453,6 +469,7 @@ function Gallery({ item }) {
 }
 
 function Detail({ item, onClose }) {
+  const { ui } = useContent()
   const ref = useRef()
   useEffect(() => {
     if (!ref.current.open) ref.current.showModal()
@@ -464,7 +481,7 @@ function Detail({ item, onClose }) {
     <dialog ref={ref} onClose={onClose} onClick={(e) => e.target === ref.current && close()} className="detail" aria-labelledby="detail-title">
       <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-bg/95 px-5 py-3 backdrop-blur">
         <p className="font-pixel text-[9px] text-grass">{item.badge ? `${item.badge} · ` : ''}ACT DETAILS</p>
-        <button type="button" onClick={close} aria-label="Close" className="grid size-10 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-ink">
+        <button type="button" onClick={close} aria-label={ui.close} className="grid size-10 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-ink">
           <Icon name="close" />
         </button>
       </div>
@@ -499,12 +516,12 @@ function Detail({ item, onClose }) {
           <div className="mt-7 flex flex-wrap gap-3">
             {item.links.code && (
               <a href={item.links.code} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-gold px-4 py-2.5 font-semibold text-bg transition hover:brightness-110">
-                <Icon name="github" /> View code
+                <Icon name="github" /> {ui.viewCode}
               </a>
             )}
             {item.links.demo && (
               <a href={item.links.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 font-semibold transition hover:border-grass hover:text-grass">
-                <Icon name="external" /> Live site
+                <Icon name="external" /> {ui.liveSite}
               </a>
             )}
           </div>
@@ -517,6 +534,8 @@ function Detail({ item, onClose }) {
 // --- Contact: formulario + letrero de meta 3D ---
 
 function Contact() {
+  const { profile, ui } = useContent()
+  const f = ui.form
   const [state, setState] = useState('idle')
   const [copied, setCopied] = useState(false)
 
@@ -527,7 +546,7 @@ function Contact() {
     if (data.botcheck) return
     // Sin key de Web3Forms todavía: se abre el correo del visitante con el mensaje listo
     if (!WEB3FORMS_KEY) {
-      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(`Portfolio: message from ${data.name}`)}&body=${encodeURIComponent(`${data.message}\n\n${data.name} · ${data.email}`)}`
+      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(f.subject(data.name))}&body=${encodeURIComponent(`${data.message}\n\n${data.name} · ${data.email}`)}`
       return
     }
     setState('sending')
@@ -535,7 +554,7 @@ function Contact() {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: `Portfolio: message from ${data.name}`, from_name: 'eliezertrejo.lat', ...data }),
+        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: f.subject(data.name), from_name: 'eliezertrejo.lat', ...data }),
       })
       if (!(await res.json()).success) throw new Error('Web3Forms rejected the message')
       form.reset()
@@ -561,40 +580,40 @@ function Contact() {
   return (
     <Section id="contact" className="grid items-stretch gap-10 lg:grid-cols-2">
       <div ref={reveal} className="reveal reveal-left rounded-3xl border border-line bg-surface p-6 sm:p-8">
-        <Heading zone="FINAL ZONE" title="Contact." />
+        <Heading zone="FINAL ZONE" title={ui.titles.contact} />
         {state === 'sent' ? (
           <div className="mt-8 rounded-2xl border border-gold/60 bg-bg p-6 text-center" role="status">
             <p className="font-pixel text-[10px] text-ink/80">HUGO GOT THROUGH</p>
             <p className="act-clear mt-3 font-pixel text-xl text-gold sm:text-2xl">ACT CLEAR!</p>
-            <p className="mt-4 text-sm text-muted">Thanks for your message. I'll reply to your email soon.</p>
+            <p className="mt-4 text-sm text-muted">{f.thanks}</p>
             <button type="button" onClick={() => setState('idle')} className="mt-5 text-sm font-medium text-grass underline-offset-4 hover:underline">
-              Send another message
+              {f.another}
             </button>
           </div>
         ) : (
           <form onSubmit={submit} className="mt-8 space-y-5">
             <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
             <label className="block text-sm font-medium">
-              Your name
-              <input name="name" required autoComplete="name" placeholder="What should I call you?" className={field} />
+              {f.name}
+              <input name="name" required autoComplete="name" placeholder={f.namePlaceholder} className={field} />
             </label>
             <label className="block text-sm font-medium">
-              Your email
-              <input name="email" type="email" required autoComplete="email" placeholder="Where can I reply?" className={field} />
+              {f.email}
+              <input name="email" type="email" required autoComplete="email" placeholder={f.emailPlaceholder} className={field} />
             </label>
             <label className="block text-sm font-medium">
-              Your message
-              <textarea name="message" required rows="5" placeholder="What do you want to build?" className={`${field} resize-y`} />
+              {f.message}
+              <textarea name="message" required rows="5" placeholder={f.messagePlaceholder} className={`${field} resize-y`} />
             </label>
-            {state === 'error' && <p className="text-sm text-[#ff7a85]">The message didn't go through. Try again, or email me directly below.</p>}
+            {state === 'error' && <p className="text-sm text-[#ff7a85]">{f.error}</p>}
             <button type="submit" disabled={state === 'sending'} className="rounded-xl bg-gold px-6 py-3 font-semibold text-bg transition hover:brightness-110 disabled:opacity-60">
-              {state === 'sending' ? 'Sending…' : 'Send message'}
+              {state === 'sending' ? f.sending : f.send}
             </button>
           </form>
         )}
         <div className="mt-8 flex flex-wrap gap-3 border-t border-line pt-6">
           <button type="button" onClick={copyEmail} className={link}>
-            <Icon name={copied ? 'mail' : 'copy'} className="size-4" /> {copied ? 'Email copied' : profile.email}
+            <Icon name={copied ? 'mail' : 'copy'} className="size-4" /> {copied ? f.copied : profile.email}
           </button>
           <a href={profile.linkedin} target="_blank" rel="noreferrer" className={link}>
             <Icon name="linkedin" className="size-4" /> LinkedIn
@@ -603,11 +622,11 @@ function Contact() {
             <Icon name="github" className="size-4" /> GitHub
           </a>
           <a href={profile.credly} target="_blank" rel="noreferrer" className={link}>
-            <Icon name="badge" className="size-4" /> Credly badges
+            <Icon name="badge" className="size-4" /> {ui.credly}
           </a>
         </div>
       </div>
-      <div ref={reveal} className="reveal reveal-right relative h-80 sm:h-96 lg:h-[32rem] lg:self-center" role="img" aria-label="Green Hill goal signpost. It spins when your message is sent.">
+      <div ref={reveal} className="reveal reveal-right relative h-80 sm:h-96 lg:h-[32rem] lg:self-center" role="img" aria-label={ui.goal}>
         <Suspense fallback={null}>
           <Goal cleared={state === 'sent'} />
         </Suspense>

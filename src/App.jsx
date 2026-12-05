@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { profile, nav } from './data.js'
+import { useContent, useLang } from './i18n.js'
 import Sections from './Sections.jsx'
 
 const Planet = lazy(() => import('./Planet.jsx'))
@@ -172,6 +172,7 @@ const pad = (n, size = 3) => String(n).padStart(size, '0')
 const clock = (s) => `${Math.floor(s / 60)}:${pad(s % 60, 2)}`
 
 function Hud({ rings, onSuper }) {
+  const { profile } = useContent()
   const [seconds, setSeconds] = useState(0)
   const taps = useRef({ n: 0, last: 0 })
   useEffect(() => {
@@ -202,36 +203,84 @@ function Hud({ rings, onSuper }) {
   )
 }
 
+// Letrero de fin de nivel: gira rápido, frena y cae en el otro idioma (EN al frente, ES atrás).
+// El sitio cambia cuando se detiene; SPIN_MS es la misma duración que .lang-plate en index.css
+const SPIN_MS = 1200
+
+function LangSign() {
+  const { lang, setLang } = useLang()
+  const { ui } = useContent()
+  const [angle, setAngle] = useState(lang === 'es' ? 180 : 0)
+  const spinning = useRef(false)
+
+  const spin = () => {
+    if (spinning.current) return
+    const next = lang === 'en' ? 'es' : 'en'
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setAngle((a) => a + 180)
+      setLang(next)
+      return
+    }
+    spinning.current = true
+    setAngle((a) => a + 1260) // 3.5 vueltas: siempre cae en la otra cara
+    setTimeout(() => {
+      spinning.current = false
+      setLang(next)
+    }, SPIN_MS)
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={spin}
+      aria-label={ui.switchLang}
+      title={ui.switchLang}
+      lang={lang === 'en' ? 'es' : 'en'}
+      className="lang-sign rounded-lg p-1 focus-visible:outline-2 focus-visible:outline-gold"
+    >
+      <span className="lang-plate" style={{ transform: `rotateY(${angle}deg)` }} aria-hidden="true">
+        <span>EN</span>
+        <span>ES</span>
+      </span>
+    </button>
+  )
+}
+
 function Navbar({ rings, onSuper }) {
+  const { profile, nav, ui } = useContent()
   const [open, setOpen] = useState(false)
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur-md">
-      <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Main">
+      <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label={ui.mainNav}>
         <a href="#top" className="flex items-center gap-2.5 font-bold tracking-tight" onClick={() => setOpen(false)}>
           <img src="/favicon.svg" alt="" className="size-6" />
           {profile.name}
         </a>
 
-        <ul className="hidden items-center gap-7 text-sm text-muted md:flex">
-          {nav.map((item) => (
-            <li key={item.id}>
-              <a href={`#${item.id}`} className="transition-colors hover:text-ink">{item.label}</a>
-            </li>
-          ))}
-        </ul>
+        <div className="flex items-center gap-2 md:gap-7">
+          <ul className="hidden items-center gap-7 text-sm text-muted md:flex">
+            {nav.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} className="transition-colors hover:text-ink">{item.label}</a>
+              </li>
+            ))}
+          </ul>
 
-        <button
-          className="grid size-11 place-items-center rounded-lg md:hidden"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-        >
-          <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
-        </button>
+          <LangSign />
+
+          <button
+            className="grid size-11 place-items-center rounded-lg md:hidden"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? ui.closeMenu : ui.openMenu}
+          >
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
       </nav>
 
       <div className="mx-auto max-w-6xl px-4 pb-2.5 sm:px-6">
@@ -278,6 +327,7 @@ function RailRing({ onCollect }) {
 
 // En pantallas grandes (xl) el planeta ocupa todo el alto bajo el header y su columna llega al borde derecho, como en el de César
 function Hero({ onCollect, superMode }) {
+  const { profile, ui } = useContent()
   return (
     <section
       id="top"
@@ -292,7 +342,7 @@ function Hero({ onCollect, superMode }) {
         <div>
           {/* Como César pero invertido: saludo dorado (como los anillos) y el nombre completo con letras tipo logo de Sonic */}
           <h1 className="text-[2.6rem] font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
-            <span className="text-gold">Hi, I'm</span>{' '}
+            <span className="text-gold">{ui.hello}</span>{' '}
             <span className="sonic-letters">
               Hugo
               <br />
@@ -303,9 +353,9 @@ function Hero({ onCollect, superMode }) {
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{profile.tagline}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#projects" className="rounded-xl bg-gold px-5 py-3 font-semibold text-bg transition hover:brightness-110">View projects</a>
-            <a href="#contact" className="rounded-xl border border-line px-5 py-3 font-semibold transition hover:border-grass hover:text-grass">Contact me</a>
-            <a href={profile.credly} target="_blank" rel="noreferrer" className="py-3 text-sm font-medium sm:px-2 text-muted underline-offset-4 hover:text-ink hover:underline">Credly badges</a>
+            <a href="#projects" className="rounded-xl bg-gold px-5 py-3 font-semibold text-bg transition hover:brightness-110">{ui.viewProjects}</a>
+            <a href="#contact" className="rounded-xl border border-line px-5 py-3 font-semibold transition hover:border-grass hover:text-grass">{ui.contactMe}</a>
+            <a href={profile.credly} target="_blank" rel="noreferrer" className="py-3 text-sm font-medium sm:px-2 text-muted underline-offset-4 hover:text-ink hover:underline">{ui.credly}</a>
           </div>
         </div>
       </div>
@@ -314,7 +364,7 @@ function Hero({ onCollect, superMode }) {
       <div
         className="planet-glow relative -mx-4 aspect-[20/21] sm:-mx-6 sm:aspect-auto sm:h-[28rem] lg:h-[36rem] xl:mx-0 xl:h-[calc(100svh-6rem)] xl:min-h-[30rem]"
         role="img"
-        aria-label="Low-poly Green Hill planet with golden rings in orbit. Click a ring to collect it."
+        aria-label={ui.planet}
       >
         <Suspense
           fallback={
@@ -331,15 +381,16 @@ function Hero({ onCollect, superMode }) {
 }
 
 function Footer() {
+  const { profile, ui } = useContent()
   return (
     <footer className="border-t border-line">
       <div className="checker h-3 opacity-60" aria-hidden="true" />
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p>© {new Date().getFullYear()} {profile.fullName}. Built with React and Three.js.</p>
+        <p>© {new Date().getFullYear()} {profile.fullName}. {ui.builtWith}</p>
         <div className="flex gap-5">
           <a href={profile.github} className="hover:text-ink">GitHub</a>
           <a href={profile.linkedin} className="hover:text-ink">LinkedIn</a>
-          <a href={`mailto:${profile.email}`} className="hover:text-ink">Email</a>
+          <a href={`mailto:${profile.email}`} className="hover:text-ink">{ui.email}</a>
         </div>
       </div>
     </footer>
@@ -348,6 +399,7 @@ function Footer() {
 
 // Resorte de Sonic: aparece al pasar el hero y te regresa arriba
 function Spring() {
+  const { ui } = useContent()
   const [show, setShow] = useState(false)
   const [jumps, setJumps] = useState(0)
   useEffect(() => {
@@ -359,7 +411,7 @@ function Spring() {
   return (
     <button
       type="button"
-      aria-label="Back to top"
+      aria-label={ui.backToTop}
       inert={!show}
       onClick={() => {
         setJumps(jumps + 1)
@@ -381,6 +433,7 @@ function Spring() {
 
 // 404: cualquier otra ruta es GAME OVER, con la cuenta de CONTINUE de Sonic 1
 export function GameOver() {
+  const { ui } = useContent()
   const [count, setCount] = useState(9)
   useEffect(() => {
     if (count === 0) {
@@ -406,7 +459,7 @@ export function GameOver() {
             CONTINUE
           </a>
           <p className="mt-10 text-sm break-all text-muted">
-            Page not found: <code>{location.pathname}</code>
+            {ui.notFound} <code>{location.pathname}</code>
           </p>
         </div>
       </main>
@@ -419,12 +472,13 @@ export default function App() {
   const [rings, setRings] = useState(0)
   const collect = useCallback(() => setRings((r) => r + 1), [])
   const superMode = useSuper()
+  const { ui } = useContent()
 
   return (
     <>
       <Sky />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-gold focus:px-3 focus:py-2 focus:text-bg">
-        Skip to content
+        {ui.skip}
       </a>
       <Navbar rings={rings} onSuper={superMode.toggle} />
       <p role="status" className="pointer-events-none fixed inset-x-0 top-28 z-50 text-center font-pixel text-xs text-gold sm:text-sm">

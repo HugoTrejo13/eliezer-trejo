@@ -259,6 +259,32 @@ html:has(.detail[open]) { overflow: hidden; }
   to { transform: scale(1.3) rotate(45deg); opacity: 0; }
 }
 
+/* Letrero de idioma (LangSign en App.jsx): placa redonda de dos caras sobre un poste, gira con rotateY.
+   Colores del letrero de meta de Contact; la duración es SPIN_MS en App.jsx */
+.lang-sign { display: grid; justify-items: center; perspective: 12rem; cursor: pointer; }
+.lang-sign::after { content: ""; width: 0.2rem; height: 0.5rem; border-radius: 0 0 2px 2px; background: #9aa3b5; }
+.lang-plate { display: grid; transform-style: preserve-3d; }
+.lang-plate > span {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding-left: 0.1em;
+  border: 0.15rem solid #c9cfdf;
+  border-radius: 50%;
+  background: #2f6bff;
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.lang-plate > span + span { background: #ffc93c; color: #070b1a; transform: rotateY(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .lang-plate { transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.25, 1); }
+}
+
 /* Aparición al entrar en pantalla: sube (o baja, o entra de lado) y se desvanece hacia visible.
    data-in lo pone el observador de Sections.jsx; --i escalona los elementos de una misma fila */
 @media (prefers-reduced-motion: no-preference) {
