@@ -7,10 +7,11 @@ export const profile = {
   fullName: 'Hugo Eliezer Trejo',
   role: { en: 'Backend & Cloud Engineer', es: 'Ingeniero Backend y Cloud' },
   tagline: {
-    en: 'Computer Science Engineering student building backend systems with Java, Spring and the cloud.',
-    es: 'Estudiante de Ingeniería en Ciencias Computacionales que construye sistemas backend con Java, Spring y la nube.',
+    en: 'Microservices, cloud infrastructure, and practical automation — built with Java, Spring Boot, and Docker.',
+    es: 'Microservicios, infraestructura cloud y automatización práctica con Java, Spring Boot y Docker.',
   },
   status: { en: 'Incoming SWE Intern @ IBM', es: 'SWE Intern @ IBM · Ene 2027' },
+  statusShort: { en: 'IBM · Jan 2027', es: 'IBM · Ene 2027' },
   location: 'Guadalajara, Mexico',
   email: 'hugo.trejo02@gmail.com',
   linkedin: 'https://linkedin.com/in/hugo-eliezer-trejo',
@@ -40,6 +41,14 @@ export const ui = {
   contactMe: { en: 'Contact me', es: 'Contáctame' },
   credly: { en: 'Credly badges', es: 'Insignias de Credly' },
   certifications: { en: 'Certifications', es: 'Certificaciones' },
+  details: { en: 'Details', es: 'Detalles' },
+  stackFilters: [
+    { id: 'all', label: { en: 'All', es: 'Todo' } },
+    { id: 'backend', label: 'Backend' },
+    { id: 'cloud', label: { en: 'Cloud & DevOps', es: 'Cloud y DevOps' } },
+    { id: 'data', label: { en: 'Data', es: 'Datos' } },
+    { id: 'tools', label: { en: 'Testing & Tools', es: 'Pruebas y Tools' } },
+  ],
   planet: {
     en: 'Low-poly Green Hill planet with golden rings in orbit. Click a ring to collect it.',
     es: 'Planeta Green Hill low-poly con anillos dorados en órbita. Haz clic en un anillo para recogerlo.',
@@ -54,16 +63,16 @@ export const ui = {
     contact: { en: 'Contact.', es: 'Contacto.' },
   },
   educationIntro: {
-    en: "Where I'm learning the fundamentals, between work and side projects.",
-    es: 'Donde aprendo los fundamentos, entre el trabajo y mis proyectos personales.',
+    en: 'Academic foundation and verified cloud & developer credentials.',
+    es: 'Base académica y certificaciones de nube y desarrollo.',
   },
   projectsIntro: {
-    en: 'Code I have written: microservices, full-stack apps and this site. Some repositories are private or belong to a team; each card says what part was mine. Open a card to see how it works.',
-    es: 'Código que he escrito: microservicios, apps full-stack y este sitio. Algunos repositorios son privados o de un equipo; cada tarjeta dice qué parte fue mía. Abre una tarjeta para ver cómo funciona.',
+    en: 'Selected systems and apps. Open any card for architecture details and my exact role.',
+    es: 'Sistemas y apps seleccionados. Abre cualquier tarjeta para ver la arquitectura y mi rol.',
   },
   achievementsIntro: {
-    en: 'Challenges and hackathons where I built something and presented it. Open a card for the story.',
-    es: 'Retos y hackathons donde construí algo y lo presenté. Abre una tarjeta para conocer la historia.',
+    en: 'Challenges where I built under pressure and presented to judges. Open for the full story.',
+    es: 'Retos donde construí bajo presión y presenté frente a jueces. Abre para ver la historia.',
   },
   sourceCode: { en: (name) => `${name} source code on GitHub`, es: (name) => `Código fuente de ${name} en GitHub` },
   diagram: { en: (name) => `${name} architecture diagram`, es: (name) => `Diagrama de arquitectura de ${name}` },
@@ -109,45 +118,50 @@ export const ui = {
 export const about = {
   summary: [
     {
-      en: "I'm a Computer Science Engineering student focused on the parts of software people don't see: APIs, services and the cloud they run on. I enjoy solving problems and turning ideas into practical tools, and I'm now growing toward backend, cloud and AI development.",
-      es: 'Soy estudiante de Ingeniería en Ciencias Computacionales y me enfoco en la parte del software que no se ve: APIs, servicios y la nube donde corren. Me gusta resolver problemas y convertir ideas en herramientas prácticas, y ahora estoy creciendo hacia el desarrollo backend, cloud e IA.',
+      en: 'I focus on the machinery behind the interface: clean service boundaries, automated bottlenecks, and predictable deployments.',
+      es: 'Me enfoco en lo que sostiene el software detrás de la interfaz: límites claros entre servicios, automatizar cuellos de botella y despliegues predecibles.',
     },
     {
-      en: "I've worked side by side with engineers and clients on real projects, so I communicate clearly, adapt quickly when priorities change and treat feedback as a chance to improve.",
-      es: 'He trabajado de la mano con ingenieros y clientes en proyectos reales, así que me comunico con claridad, me adapto rápido cuando cambian las prioridades y tomo la retroalimentación como una oportunidad para mejorar.',
+      en: 'Having worked directly with engineering teams and enterprise clients, I care as much about clear delivery as clean code.',
+      es: 'Al trabajar directo con equipos de ingeniería y clientes reales, valoro tanto la claridad al entregar como la calidad del código.',
     },
+  ],
+  highlights: [
+    { value: '99%', label: { en: 'Faster SAP workflow (5h → <3 min)', es: 'Proceso SAP más rápido (5h → <3 min)' } },
+    { value: '10h/wk', label: { en: 'Manual Azure DevOps work saved', es: 'Ahorradas en gestión Azure DevOps' } },
+    { value: '8+', label: { en: 'Client projects coordinated', es: 'Proyectos de clientes coordinados' } },
   ],
   services: [
     {
       icon: 'server',
-      title: { en: 'Backend development', es: 'Desarrollo backend' },
+      title: { en: 'Microservices & APIs', es: 'Microservicios y APIs' },
       text: {
-        en: 'REST APIs and microservices with Java, Spring Boot and Spring Security.',
-        es: 'APIs REST y microservicios con Java, Spring Boot y Spring Security.',
+        en: 'Stateless auth, API gateways, and event-driven Java services.',
+        es: 'Auth sin estado, API gateways y servicios en Java por eventos.',
       },
     },
     {
       icon: 'cloud',
-      title: { en: 'Cloud & infrastructure', es: 'Nube e infraestructura' },
+      title: { en: 'Cloud & Delivery', es: 'Nube y despliegue' },
       text: {
-        en: 'AWS, Azure, Docker, Jenkins CI/CD and Linux. AWS Certified Cloud Practitioner.',
-        es: 'AWS, Azure, Docker, CI/CD con Jenkins y Linux. AWS Certified Cloud Practitioner.',
+        en: 'Containers, Linux environments, and automated CI/CD.',
+        es: 'Contenedores, entornos Linux y automatización CI/CD.',
       },
     },
     {
       icon: 'database',
-      title: { en: 'Data & databases', es: 'Datos y bases de datos' },
+      title: { en: 'Data & Persistence', es: 'Datos y persistencia' },
       text: {
-        en: 'PostgreSQL, MySQL, MongoDB and Power BI dashboards.',
-        es: 'PostgreSQL, MySQL, MongoDB y dashboards en Power BI.',
+        en: 'Relational schemas, document stores, and exact server-side math.',
+        es: 'Esquemas relacionales, bases documentales y cálculo preciso.',
       },
     },
     {
       icon: 'board',
-      title: { en: 'Agile delivery', es: 'Entrega ágil' },
+      title: { en: 'Technical Delivery', es: 'Entrega técnica' },
       text: {
-        en: 'Scrum, Azure DevOps backlogs and sprint planning from my PMO work.',
-        es: 'Scrum, backlogs en Azure DevOps y planeación de sprints desde mi trabajo en la PMO.',
+        en: 'Backlog workflows, sprint capacity, and client alignment.',
+        es: 'Flujos de backlog, capacidad de sprint y alineación con clientes.',
       },
     },
   ],
@@ -155,17 +169,13 @@ export const about = {
 
 export const experience = [
   {
-    title: { en: 'Software Engineering Intern', es: 'Practicante de Ingeniería de Software' },
+    title: { en: 'Software Engineering Intern', es: 'Software Engineering Intern' },
     org: 'IBM',
+    badge: { en: 'Incoming', es: 'Próximo' },
     date: { en: 'Starting Jan 2027', es: 'Inicio ene 2027' },
     place: { en: 'Guadalajara, Jalisco, Mexico', es: 'Guadalajara, Jalisco, México' },
-    // **texto** = negritas (como en el CV)
-    points: [
-      {
-        en: 'Joining IBM Guadalajara as a Software Engineering Intern focused on **cloud infrastructure** and **CI/CD pipelines** with **Jenkins** and **Docker**.',
-        es: 'Ingreso a IBM Guadalajara como practicante de Ingeniería de Software enfocado en **infraestructura cloud** y **pipelines CI/CD** con **Jenkins** y **Docker**.',
-      },
-    ],
+    focus: { en: 'Cloud Infrastructure', es: 'Infraestructura Cloud' },
+    points: [],
   },
   {
     title: { en: 'Project Management Office (PMO) Intern', es: 'Practicante en la Oficina de Gestión de Proyectos (PMO)' },
@@ -175,16 +185,16 @@ export const experience = [
     // **texto** = negritas (como en el CV)
     points: [
       {
-        en: 'Prototyped a Power Automate flow syncing MS Project schedules into Azure DevOps (iterations, area paths, required fields) via SharePoint Excel staging with duplicate prevention, to remove manual re-entry between both tools.',
-        es: 'Prototipé un flujo de Power Automate que sincroniza cronogramas de MS Project con Azure DevOps (iteraciones, area paths y campos obligatorios) mediante un Excel intermedio en SharePoint que evita duplicados, para eliminar la recaptura manual entre ambas herramientas.',
+        en: 'Prototyped a **Power Automate** flow syncing MS Project schedules into **Azure DevOps** via SharePoint staging with duplicate prevention.',
+        es: 'Prototipé un flujo en **Power Automate** para sincronizar MS Project con **Azure DevOps** vía SharePoint evitando duplicados.',
       },
       {
-        en: 'Ran Azure DevOps planning for 3 teams (12 engineers): bulk-imported **thousands of work items** from Excel, saving **10 h/week** of manual entry, and built tag-based queries and dashboards to track team capacity.',
-        es: 'Llevé la planeación en Azure DevOps de 3 equipos (12 ingenieros): importé de forma masiva **miles de work items** desde Excel, lo que ahorró **10 h/semana** de captura manual, y armé consultas por etiquetas y dashboards para seguir la capacidad de los equipos.',
+        en: 'Managed Azure DevOps planning for **3 teams (12 engineers)**: bulk-imported **thousands of work items**, saving **10 h/week**, and built capacity dashboards.',
+        es: 'Llevé la planeación en Azure DevOps de **3 equipos (12 ingenieros)**: importé **miles de work items** ahorrando **10 h/semana** y creé dashboards de capacidad.',
       },
       {
-        en: 'Coordinated **8+ client projects** in web, Azure cloud and Power BI/Fabric: led a client kickoff, dailies and weekly client syncs; delivered **100+ AI-assisted meeting minutes**, status reports and sprint-closure letters used for invoicing.',
-        es: 'Coordiné **8+ proyectos de clientes** de web, nube en Azure y Power BI/Fabric: dirigí un kickoff con cliente, dailies y reuniones semanales con clientes; entregué **100+ minutas asistidas por IA**, reportes de estatus y cartas de cierre de sprint usadas para facturar.',
+        en: 'Coordinated **8+ client projects** across web, Azure, and Power BI/Fabric — leading kickoffs, weekly syncs, and **100+ AI-assisted minutes** and closure reports.',
+        es: 'Coordiné **8+ proyectos de clientes** en web, Azure y Power BI/Fabric, liderando kickoffs, juntas semanales y **100+ minutas con IA** y reportes de cierre.',
       },
     ],
   },
@@ -195,8 +205,8 @@ export const experience = [
     place: { en: 'Guadalajara, Jalisco, Mexico', es: 'Guadalajara, Jalisco, México' },
     points: [
       {
-        en: "Advised customers with technical product recommendations and operated the store's point-of-sale (POS) and inventory software for daily transactions, stock tracking and sales reporting.",
-        es: 'Asesoré a clientes con recomendaciones técnicas de productos y operé el software de punto de venta (POS) e inventario de la tienda para las transacciones diarias, el control de stock y los reportes de ventas.',
+        en: 'Advised customers on technical specs and operated POS and inventory software for daily sales, stock control, and reporting.',
+        es: 'Asesoré a clientes en especificaciones técnicas y operé el sistema POS e inventario para ventas diarias, stock y reportes.',
       },
     ],
   },
@@ -255,27 +265,27 @@ export const certifications = [
 const devicon = (path) => `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${path}.svg`
 
 export const stack = [
-  { name: 'Java', icon: devicon('java/java-original') },
-  { name: 'Python', icon: devicon('python/python-original') },
-  { name: 'Spring Framework', icon: devicon('spring/spring-original-wordmark') },
-  { name: 'Spring Boot', icon: devicon('spring/spring-original') },
-  { name: 'PostgreSQL', icon: devicon('postgresql/postgresql-original') },
-  { name: 'MySQL', icon: devicon('mysql/mysql-original') },
-  { name: 'MongoDB', icon: devicon('mongodb/mongodb-original') },
-  { name: 'AWS', icon: devicon('amazonwebservices/amazonwebservices-original-wordmark') },
-  { name: 'Azure', icon: devicon('azure/azure-original') },
-  { name: 'Azure DevOps', icon: devicon('azuredevops/azuredevops-original') },
-  { name: 'Docker', icon: devicon('docker/docker-original') },
-  { name: 'Jenkins', icon: devicon('jenkins/jenkins-original') },
-  { name: 'Linux', icon: devicon('linux/linux-plain') },
-  { name: 'Git', icon: devicon('git/git-original') },
-  { name: 'GitHub', icon: devicon('github/github-original') },
-  { name: 'JUnit 5', icon: devicon('junit/junit-original') },
-  { name: 'Pytest', icon: devicon('pytest/pytest-original') },
-  { name: 'Postman', icon: devicon('postman/postman-original') },
-  { name: 'IntelliJ IDEA', icon: devicon('intellij/intellij-original') },
-  { name: 'VS Code', icon: devicon('vscode/vscode-original') },
-  { name: 'Maven', icon: devicon('maven/maven-original') },
+  { name: 'Java', group: 'backend', icon: devicon('java/java-original') },
+  { name: 'Python', group: 'backend', icon: devicon('python/python-original') },
+  { name: 'Spring Framework', group: 'backend', icon: devicon('spring/spring-original-wordmark') },
+  { name: 'Spring Boot', group: 'backend', icon: devicon('spring/spring-original') },
+  { name: 'PostgreSQL', group: 'data', icon: devicon('postgresql/postgresql-original') },
+  { name: 'MySQL', group: 'data', icon: devicon('mysql/mysql-original') },
+  { name: 'MongoDB', group: 'data', icon: devicon('mongodb/mongodb-original') },
+  { name: 'AWS', group: 'cloud', icon: devicon('amazonwebservices/amazonwebservices-original-wordmark') },
+  { name: 'Azure', group: 'cloud', icon: devicon('azure/azure-original') },
+  { name: 'Azure DevOps', group: 'cloud', icon: devicon('azuredevops/azuredevops-original') },
+  { name: 'Docker', group: 'cloud', icon: devicon('docker/docker-original') },
+  { name: 'Jenkins', group: 'cloud', icon: devicon('jenkins/jenkins-original') },
+  { name: 'Linux', group: 'cloud', icon: devicon('linux/linux-plain') },
+  { name: 'Git', group: 'tools', icon: devicon('git/git-original') },
+  { name: 'GitHub', group: 'tools', icon: devicon('github/github-original') },
+  { name: 'JUnit 5', group: 'tools', icon: devicon('junit/junit-original') },
+  { name: 'Pytest', group: 'tools', icon: devicon('pytest/pytest-original') },
+  { name: 'Postman', group: 'tools', icon: devicon('postman/postman-original') },
+  { name: 'IntelliJ IDEA', group: 'tools', icon: devicon('intellij/intellij-original') },
+  { name: 'VS Code', group: 'tools', icon: devicon('vscode/vscode-original') },
+  { name: 'Maven', group: 'backend', icon: devicon('maven/maven-original') },
 ]
 
 // Títulos de las secciones del pop-up, para no repetirlos en cada proyecto

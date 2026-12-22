@@ -102,15 +102,25 @@ function About() {
           {p}
         </p>
       ))}
-      <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <dl ref={reveal} className="reveal mt-8 grid divide-y divide-line rounded-2xl border border-line bg-surface/80 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {about.highlights.map((h) => (
+          <div key={h.value} className="flex items-baseline justify-between gap-4 px-5 py-4 sm:flex-col sm:gap-1.5 sm:px-6 sm:py-5">
+            <dt className="order-2 text-right text-xs leading-snug text-muted sm:order-2 sm:text-left sm:text-sm">{h.label}</dt>
+            <dd className="order-1 shrink-0 font-pixel text-base text-gold sm:text-lg">{h.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul className="mt-8 grid gap-3.5 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
         {about.services.map((s, i) => (
-          <li key={s.title} ref={reveal} style={{ '--i': i }} className="reveal tilt rounded-2xl bg-gradient-to-br from-gold/70 via-grass/40 to-sonic/50 p-px">
-            <div className="flex h-full flex-col items-center rounded-2xl bg-surface px-6 py-8 text-center">
-              <span className="grid size-14 place-items-center rounded-full bg-bg text-gold">
-                <Icon name={s.icon} className="size-7" />
+          <li key={s.title} ref={reveal} style={{ '--i': i }} className="reveal tilt rounded-2xl bg-gradient-to-br from-gold/60 via-grass/35 to-sonic/45 p-px">
+            <div className="flex h-full items-center gap-4 rounded-2xl bg-surface p-4 text-left sm:flex-col sm:items-center sm:gap-0 sm:px-6 sm:py-7 sm:text-center">
+              <span className="grid size-11 flex-none place-items-center rounded-full bg-bg text-gold sm:size-14">
+                <Icon name={s.icon} className="size-5 sm:size-7" />
               </span>
-              <h3 className="mt-5 text-lg font-bold">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+              <div className="min-w-0">
+                <h3 className="text-base font-bold sm:mt-5 sm:text-lg">{s.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted sm:mt-2">{s.text}</p>
+              </div>
             </div>
           </li>
         ))}
@@ -144,15 +154,30 @@ function Job({ job, index }) {
   const left = index % 2 === 0
   const card = (
     <div ref={reveal} className="reveal rounded-2xl border-b-4 border-gold bg-surface p-6 shadow-lg shadow-black/20">
-      <h3 className="text-xl font-bold">{job.title}</h3>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <h3 className="text-xl font-bold">{job.title}</h3>
+        {job.badge && (
+          <span className="rounded-full border border-grass/40 bg-grass/10 px-2.5 py-0.5 text-[11px] font-semibold text-grass">
+            {job.badge}
+          </span>
+        )}
+      </div>
       <p className="mt-1 font-medium text-grass">{job.org}</p>
       <p className="mt-1 text-sm text-muted">{job.place}</p>
       <p className="mt-1 text-sm text-muted md:hidden">{job.date}</p>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink/85 marker:text-gold">
-        {job.points.map((p) => (
-          <li key={p.slice(0, 24)}>{rich(p)}</li>
-        ))}
-      </ul>
+      {job.focus && (
+        <p className="mt-4 inline-flex items-center gap-2 rounded-xl border border-line bg-bg/70 px-3.5 py-2 text-sm font-medium text-ink/90">
+          <Icon name="cloud" className="size-4 text-gold" />
+          {job.focus}
+        </p>
+      )}
+      {job.points?.length > 0 && (
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink/85 marker:text-gold">
+          {job.points.map((p) => (
+            <li key={p.slice(0, 24)}>{rich(p)}</li>
+          ))}
+        </ul>
+      )}
     </div>
   )
   const date = <p ref={reveal} className="reveal hidden pt-5 text-sm font-medium text-muted md:block">{job.date}</p>
@@ -231,12 +256,15 @@ function Education() {
             </div>
             <ul className="mt-4 divide-y divide-line/70">
               {certifications.map((c) => (
-                <li key={c.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5 first:pt-0 last:pb-0">
-                  <div>
-                    <p className="text-sm font-medium text-ink">{c.name}</p>
-                    <p className="text-xs text-muted">{c.issuer}</p>
+                <li key={c.name} className="flex flex-col gap-1 py-2.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                  <div className="flex items-start gap-2.5">
+                    <span className={`mt-1.5 size-1.5 flex-none rounded-full ${c.inProgress ? 'bg-gold' : 'bg-grass'}`} aria-hidden="true" />
+                    <div>
+                      <p className="text-sm font-medium text-ink">{c.name}</p>
+                      <p className="text-xs text-muted">{c.issuer}</p>
+                    </div>
                   </div>
-                  <span className={`text-xs ${c.inProgress ? 'rounded-full border border-gold/40 px-2 py-0.5 text-gold' : 'text-muted'}`}>
+                  <span className={`self-start text-xs sm:self-center ${c.inProgress ? 'ml-4 rounded-full border border-gold/40 px-2 py-0.5 text-gold sm:ml-0' : 'pl-4 text-muted sm:pl-0'}`}>
                     {c.meta}
                   </span>
                 </li>
@@ -253,12 +281,33 @@ function Education() {
 
 function Stack() {
   const { stack, ui } = useContent()
+  const [group, setGroup] = useState('all')
+  const items = group === 'all' ? stack : stack.filter((t) => t.group === group)
   return (
     <Section id="stack">
       <Heading zone="TECH ZONE" title={ui.titles.stack} center />
-      <ul className="mt-14 grid grid-cols-3 justify-items-center gap-x-4 gap-y-10 sm:grid-cols-5 lg:grid-cols-7">
-        {stack.map((t, i) => (
-          <li key={t.name} ref={reveal} style={{ '--i': (i % 7) * 0.5 }} className="reveal monitor flex flex-col items-center gap-3 text-center">
+      <div className="mt-8 flex flex-wrap justify-center gap-2" role="group" aria-label={ui.titles.stack}>
+        {ui.stackFilters.map((f) => {
+          const active = group === f.id
+          return (
+            <button
+              key={f.id}
+              type="button"
+              onClick={() => setGroup(f.id)}
+              aria-pressed={active}
+              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${active ? 'border-gold bg-gold/15 text-gold' : 'border-line bg-surface/60 text-muted hover:border-gold/50 hover:text-ink'}`}
+            >
+              {f.label}
+            </button>
+          )
+        })}
+      </div>
+      <ul
+        ref={reveal}
+        className={`reveal mt-10 ${group === 'all' ? 'grid grid-cols-3 justify-items-center gap-x-4 gap-y-10 sm:grid-cols-5 lg:grid-cols-7' : 'flex flex-wrap justify-center gap-x-8 gap-y-10 sm:gap-x-10'}`}
+      >
+        {items.map((t) => (
+          <li key={t.name} className={`monitor flex flex-col items-center gap-3 text-center ${group === 'all' ? '' : 'w-24'}`}>
             <div className="monitor-box">
               <div className="monitor-screen">
                 <img src={t.icon} alt="" loading="lazy" width="48" height="48" />
@@ -373,10 +422,14 @@ function Cover({ item, big }) {
 
 const TAG_COLORS = ['#3ddc6a', '#7aa7ff', '#ffc93c', '#ff8fc4']
 
-function Card({ item, index, onOpen }) {
+function Card({ item, index, onOpen, wide }) {
   const { ui } = useContent()
   return (
-    <article ref={reveal} style={{ '--i': index % 3 }} className="reveal group relative flex flex-col rounded-2xl border border-line bg-surface p-4 transition duration-200 hover:-translate-y-1 hover:border-gold/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold">
+    <article
+      ref={reveal}
+      style={{ '--i': index % 3 }}
+      className={`reveal group relative flex flex-col rounded-2xl border border-line bg-surface p-4 transition duration-200 hover:-translate-y-1 hover:border-gold/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold ${wide ? 'md:grid md:grid-cols-[1.15fr_1fr] md:items-center md:gap-6 md:p-5' : ''}`}
+    >
       <div className="relative overflow-hidden rounded-xl">
         <Cover item={item} />
         {item.badge && <span className="absolute top-3 left-3 rounded bg-gold px-2 py-1 font-pixel text-[10px] text-bg">{item.badge}</span>}
@@ -393,20 +446,29 @@ function Card({ item, index, onOpen }) {
           </a>
         )}
       </div>
-      <h3 className="mt-4 text-xl font-bold">
-        <button type="button" onClick={() => onOpen(item)} className="text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none">
-          {item.name}
-        </button>
-      </h3>
-      <p className="mt-1 text-sm font-medium text-grass/90">{item.subtitle}</p>
-      <p className="mt-2 text-sm leading-relaxed text-muted">{item.summary}</p>
-      <ul className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-4 text-[13px]">
-        {item.tags.slice(0, 5).map((t, k) => (
-          <li key={t} style={{ color: TAG_COLORS[k % TAG_COLORS.length] }}>
-            #{t.toLowerCase().replace(/[^a-z0-9]/g, '')}
-          </li>
-        ))}
-      </ul>
+      <div className="flex flex-1 flex-col">
+        <h3 className={`${wide ? 'mt-4 md:mt-0' : 'mt-4'} text-xl font-bold`}>
+          <button type="button" onClick={() => onOpen(item)} className="text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none">
+            {item.name}
+          </button>
+        </h3>
+        <p className="mt-1 text-sm font-medium text-grass/90">{item.subtitle}</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{item.summary}</p>
+        <ul className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-4 text-[13px]">
+          {item.tags.slice(0, 5).map((t, k) => (
+            <li key={t} style={{ color: TAG_COLORS[k % TAG_COLORS.length] }}>
+              #{t.toLowerCase().replace(/[^a-z0-9]/g, '')}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 flex items-center justify-between border-t border-line/70 pt-3 text-xs text-muted">
+          <span>{item.date}</span>
+          <span className="inline-flex items-center gap-1 font-medium text-gold transition group-hover:translate-x-0.5">
+            {ui.details}
+            <Icon name="right" className="size-3.5" />
+          </span>
+        </div>
+      </div>
     </article>
   )
 }
@@ -429,14 +491,15 @@ function Projects({ onOpen }) {
 
 function Achievements({ onOpen }) {
   const { achievements, ui } = useContent()
+  const single = achievements.length === 1
   return (
     <Section id="achievements">
       <Heading zone="ACHIEVEMENT ZONE" title={ui.titles.achievements}>
         {ui.achievementsIntro}
       </Heading>
-      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className={`mt-12 ${single ? 'max-w-4xl' : 'grid gap-6 md:grid-cols-2 lg:grid-cols-3'}`}>
         {achievements.map((a, i) => (
-          <Card key={a.slug} item={a} index={i} onOpen={onOpen} />
+          <Card key={a.slug} item={a} index={i} onOpen={onOpen} wide={single} />
         ))}
       </div>
     </Section>

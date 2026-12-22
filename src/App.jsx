@@ -192,11 +192,12 @@ function Hud({ rings, onSuper }) {
   }
 
   return (
-    <div className="flex items-center gap-4 font-pixel text-[0.5625rem] sm:gap-6 sm:text-[0.625rem]" aria-hidden="true">
+    <div className="flex items-center gap-3 whitespace-nowrap font-pixel text-[0.5rem] sm:gap-6 sm:text-[0.625rem]" aria-hidden="true">
       <span onClick={tap} className="-my-2 touch-manipulation py-2 select-none"><span className="text-gold">RINGS</span> {pad(rings)}</span>
       <span><span className="text-gold">TIME</span> {clock(seconds)}</span>
-      <span className="flex items-center gap-2 text-grass">
-        <span className="blink inline-block size-2 rounded-full bg-grass" />
+      <span className="flex min-w-0 items-center gap-1.5 text-grass sm:gap-2">
+        <span className="blink inline-block size-2 flex-none rounded-full bg-grass" />
+        <span className="truncate sm:hidden">{profile.statusShort.toUpperCase()}</span>
         <span className="hidden sm:inline">{profile.status.toUpperCase()}</span>
       </span>
     </div>
@@ -355,7 +356,13 @@ function Hero({ onCollect, superMode }) {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href="#projects" className="rounded-xl bg-gold px-5 py-3 font-semibold text-bg transition hover:brightness-110">{ui.viewProjects}</a>
             <a href="#contact" className="rounded-xl border border-line px-5 py-3 font-semibold transition hover:border-grass hover:text-grass">{ui.contactMe}</a>
-            <a href={profile.credly} target="_blank" rel="noreferrer" className="py-3 text-sm font-medium sm:px-2 text-muted underline-offset-4 hover:text-ink hover:underline">{ui.credly}</a>
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+            <a href={profile.github} target="_blank" rel="noreferrer" className="transition-colors hover:text-ink">GitHub</a>
+            <span className="text-line" aria-hidden="true">/</span>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="transition-colors hover:text-ink">LinkedIn</a>
+            <span className="text-line" aria-hidden="true">/</span>
+            <a href={profile.credly} target="_blank" rel="noreferrer" className="transition-colors hover:text-ink">{ui.credly}</a>
           </div>
         </div>
       </div>
@@ -417,7 +424,7 @@ function Spring() {
         setJumps(jumps + 1)
         setTimeout(() => scrollTo({ top: 0 }), 120) // primero se comprime, luego sale disparado
       }}
-      className={`spring fixed right-4 bottom-4 z-30 grid size-12 place-items-center rounded-2xl border border-line bg-surface/90 backdrop-blur motion-safe:transition sm:right-6 sm:bottom-6 ${show ? '' : 'translate-y-4 opacity-0'}`}
+      className={`spring fixed right-3 bottom-3 z-30 grid size-11 place-items-center rounded-2xl border border-line bg-surface/90 shadow-lg shadow-black/30 backdrop-blur motion-safe:transition sm:right-6 sm:bottom-6 sm:size-12 ${show ? '' : 'translate-y-4 opacity-0'}`}
     >
       <svg key={jumps} viewBox="0 0 32 36" className={`size-8 overflow-visible ${jumps ? 'boing' : ''}`} aria-hidden="true">
         <rect x="5" y="29" width="22" height="6" rx="1.5" fill="#6b7388" />
