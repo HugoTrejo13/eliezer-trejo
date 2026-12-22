@@ -172,7 +172,6 @@ const pad = (n, size = 3) => String(n).padStart(size, '0')
 const clock = (s) => `${Math.floor(s / 60)}:${pad(s % 60, 2)}`
 
 function Hud({ rings, onSuper }) {
-  const { profile } = useContent()
   const [seconds, setSeconds] = useState(0)
   const taps = useRef({ n: 0, last: 0 })
   useEffect(() => {
@@ -192,14 +191,9 @@ function Hud({ rings, onSuper }) {
   }
 
   return (
-    <div className="flex items-center gap-3 whitespace-nowrap font-pixel text-[0.5rem] sm:gap-6 sm:text-[0.625rem]" aria-hidden="true">
+    <div className="flex items-center gap-4 whitespace-nowrap font-pixel text-[0.5625rem] sm:gap-6 sm:text-[0.625rem]" aria-hidden="true">
       <span onClick={tap} className="-my-2 touch-manipulation py-2 select-none"><span className="text-gold">RINGS</span> {pad(rings)}</span>
       <span><span className="text-gold">TIME</span> {clock(seconds)}</span>
-      <span className="flex min-w-0 items-center gap-1.5 text-grass sm:gap-2">
-        <span className="blink inline-block size-2 flex-none rounded-full bg-grass" />
-        <span className="truncate sm:hidden">{profile.statusShort.toUpperCase()}</span>
-        <span className="hidden sm:inline">{profile.status.toUpperCase()}</span>
-      </span>
     </div>
   )
 }
