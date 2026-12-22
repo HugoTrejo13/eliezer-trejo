@@ -10,7 +10,7 @@ export const profile = {
     en: 'Computer Science Engineering student building backend systems with Java, Spring and the cloud.',
     es: 'Estudiante de Ingeniería en Ciencias Computacionales que construye sistemas backend con Java, Spring y la nube.',
   },
-  status: { en: 'Open to internships', es: 'Disponible para prácticas' },
+  status: { en: 'Incoming SWE Intern @ IBM', es: 'SWE Intern @ IBM · Ene 2027' },
   location: 'Guadalajara, Mexico',
   email: 'hugo.trejo02@gmail.com',
   linkedin: 'https://linkedin.com/in/hugo-eliezer-trejo',
@@ -39,6 +39,7 @@ export const ui = {
   viewProjects: { en: 'View projects', es: 'Ver proyectos' },
   contactMe: { en: 'Contact me', es: 'Contáctame' },
   credly: { en: 'Credly badges', es: 'Insignias de Credly' },
+  certifications: { en: 'Certifications', es: 'Certificaciones' },
   planet: {
     en: 'Low-poly Green Hill planet with golden rings in orbit. Click a ring to collect it.',
     es: 'Planeta Green Hill low-poly con anillos dorados en órbita. Haz clic en un anillo para recogerlo.',
@@ -129,8 +130,8 @@ export const about = {
       icon: 'cloud',
       title: { en: 'Cloud & infrastructure', es: 'Nube e infraestructura' },
       text: {
-        en: 'AWS, Azure, Docker and Linux. AWS Certified Cloud Practitioner.',
-        es: 'AWS, Azure, Docker y Linux. AWS Certified Cloud Practitioner.',
+        en: 'AWS, Azure, Docker, Jenkins CI/CD and Linux. AWS Certified Cloud Practitioner.',
+        es: 'AWS, Azure, Docker, CI/CD con Jenkins y Linux. AWS Certified Cloud Practitioner.',
       },
     },
     {
@@ -153,6 +154,19 @@ export const about = {
 }
 
 export const experience = [
+  {
+    title: { en: 'Software Engineering Intern', es: 'Practicante de Ingeniería de Software' },
+    org: 'IBM',
+    date: { en: 'Starting Jan 2027', es: 'Inicio ene 2027' },
+    place: { en: 'Guadalajara, Jalisco, Mexico', es: 'Guadalajara, Jalisco, México' },
+    // **texto** = negritas (como en el CV)
+    points: [
+      {
+        en: 'Joining IBM Guadalajara as a Software Engineering Intern focused on **cloud infrastructure** and **CI/CD pipelines** with **Jenkins** and **Docker**.',
+        es: 'Ingreso a IBM Guadalajara como practicante de Ingeniería de Software enfocado en **infraestructura cloud** y **pipelines CI/CD** con **Jenkins** y **Docker**.',
+      },
+    ],
+  },
   {
     title: { en: 'Project Management Office (PMO) Intern', es: 'Practicante en la Oficina de Gestión de Proyectos (PMO)' },
     org: 'iNBest',
@@ -202,6 +216,41 @@ export const education = [
   },
 ]
 
+export const certifications = [
+  {
+    name: 'AWS Certified Cloud Practitioner',
+    issuer: 'Amazon Web Services',
+    meta: { en: 'Feb 2026 – Feb 2029', es: 'Feb 2026 – Feb 2029' },
+  },
+  {
+    name: 'Google Prompting Essentials (Specialization)',
+    issuer: 'Google',
+    meta: { en: 'Completed Jun 2026', es: 'Completada jun 2026' },
+  },
+  {
+    name: 'Claude Code in Action',
+    issuer: 'Anthropic',
+    meta: { en: 'AI Developer Tools', es: 'AI Developer Tools' },
+  },
+  {
+    name: 'Scrum Fundamentals Certified (SFC)',
+    issuer: 'SCRUMstudy',
+    meta: { en: 'Completed', es: 'Completada' },
+  },
+  {
+    name: 'Oracle Java Foundations',
+    issuer: 'Oracle University',
+    meta: { en: 'In progress', es: 'En curso' },
+    inProgress: true,
+  },
+  {
+    name: 'MongoDB Java Developer Path',
+    issuer: 'MongoDB University',
+    meta: { en: 'In progress', es: 'En curso' },
+    inProgress: true,
+  },
+]
+
 // Logos de devicon (MIT), servidos desde jsDelivr con versión fija
 const devicon = (path) => `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${path}.svg`
 
@@ -217,6 +266,7 @@ export const stack = [
   { name: 'Azure', icon: devicon('azure/azure-original') },
   { name: 'Azure DevOps', icon: devicon('azuredevops/azuredevops-original') },
   { name: 'Docker', icon: devicon('docker/docker-original') },
+  { name: 'Jenkins', icon: devicon('jenkins/jenkins-original') },
   { name: 'Linux', icon: devicon('linux/linux-plain') },
   { name: 'Git', icon: devicon('git/git-original') },
   { name: 'GitHub', icon: devicon('github/github-original') },
@@ -280,6 +330,51 @@ export const projects = [
       },
     ],
     links: { code: 'https://github.com/MopGEN/MonPoint' },
+  },
+  {
+    slug: 'sea',
+    name: 'SEA',
+    subtitle: {
+      en: 'Academic evidence platform · Universidad de Guadalajara',
+      es: 'Plataforma de evidencias académicas · Universidad de Guadalajara',
+    },
+    team: { en: 'Social service · team project', es: 'Servicio social · proyecto en equipo' },
+    date: { en: 'Sep 2026 – present', es: 'Sep 2026 – actualidad' },
+    status: { en: 'In progress', es: 'En curso' },
+    summary: {
+      en: 'Microservices platform that collects and reviews faculty evaluation evidence for program accreditation.',
+      es: 'Plataforma de microservicios que recopila y revisa las evidencias de evaluación docente para la acreditación de programas.',
+    },
+    tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Spring Cloud Gateway', 'Eureka', 'Config Server', 'JWT', 'React 19', 'TypeScript', 'SOAP'],
+    cover: { diagram: 'sea' },
+    photos: [],
+    sections: [
+      {
+        title: BUILT,
+        points: [
+          {
+            en: 'Backend developer on the Evidence Manager service (Spring Boot, PostgreSQL): I maintain the professor workflows and fix bugs for the Version 1 release.',
+            es: 'Desarrollador backend del servicio Evidence Manager (Spring Boot, PostgreSQL): mantengo los flujos de los profesores y corrijo bugs para el lanzamiento de la versión 1.',
+          },
+          {
+            en: 'Rejecting evidence now requires a reason that the professor can see, a rejected file can be replaced, and uploaded Excel files are validated before they are accepted. Covered by tests and documented in Swagger.',
+            es: 'Rechazar una evidencia ahora exige un motivo que el profesor puede ver, un archivo rechazado se puede reemplazar y los Excel que se suben se validan antes de aceptarse. Con pruebas y documentado en Swagger.',
+          },
+          {
+            en: 'A cross-service fix: Academic Structure now checks with Auth that a person actually holds the right post before naming them to a presidency, department head or direction, with a dedicated error when Auth is unavailable.',
+            es: 'Un arreglo entre servicios: Academic Structure ahora le consulta a Auth que la persona de verdad tenga el cargo correcto antes de nombrarla en una presidencia, jefatura de departamento o dirección, con un error propio cuando Auth no está disponible.',
+          },
+        ],
+      },
+      {
+        title: WORKS,
+        text: {
+          en: 'Three Spring Boot services (Auth & Roles, Academic Structure and Evidence Manager) behind Spring Cloud Gateway, with Eureka discovery and a central Config Server. Auth validates university credentials against SIIAU over SOAP and issues JWT access and refresh tokens. No institutional data is shown here.',
+          es: 'Tres servicios Spring Boot (Auth & Roles, Academic Structure y Evidence Manager) detrás de Spring Cloud Gateway, con descubrimiento en Eureka y un Config Server central. Auth valida las credenciales universitarias contra SIIAU por SOAP y emite tokens JWT de acceso y de refresco. Aquí no se muestra ningún dato institucional.',
+        },
+      },
+    ],
+    links: {},
   },
   {
     slug: 'mora',
@@ -374,51 +469,6 @@ export const projects = [
       },
     ],
     links: { code: 'https://github.com/HugoTrejo13/mychangarro' },
-  },
-  {
-    slug: 'sea',
-    name: 'SEA',
-    subtitle: {
-      en: 'Academic evidence platform · Universidad de Guadalajara',
-      es: 'Plataforma de evidencias académicas · Universidad de Guadalajara',
-    },
-    team: { en: 'Social service · team project', es: 'Servicio social · proyecto en equipo' },
-    date: { en: 'Sep 2026 – present', es: 'Sep 2026 – actualidad' },
-    status: { en: 'In progress', es: 'En curso' },
-    summary: {
-      en: 'Microservices platform that collects and reviews faculty evaluation evidence for program accreditation.',
-      es: 'Plataforma de microservicios que recopila y revisa las evidencias de evaluación docente para la acreditación de programas.',
-    },
-    tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Spring Cloud Gateway', 'Eureka', 'Config Server', 'JWT', 'React 19', 'TypeScript', 'SOAP'],
-    cover: { diagram: 'sea' },
-    photos: [],
-    sections: [
-      {
-        title: BUILT,
-        points: [
-          {
-            en: 'Backend developer on the Evidence Manager service (Spring Boot, PostgreSQL): I maintain the professor workflows and fix bugs for the Version 1 release.',
-            es: 'Desarrollador backend del servicio Evidence Manager (Spring Boot, PostgreSQL): mantengo los flujos de los profesores y corrijo bugs para el lanzamiento de la versión 1.',
-          },
-          {
-            en: 'Rejecting evidence now requires a reason that the professor can see, a rejected file can be replaced, and uploaded Excel files are validated before they are accepted. Covered by tests and documented in Swagger.',
-            es: 'Rechazar una evidencia ahora exige un motivo que el profesor puede ver, un archivo rechazado se puede reemplazar y los Excel que se suben se validan antes de aceptarse. Con pruebas y documentado en Swagger.',
-          },
-          {
-            en: 'A cross-service fix: Academic Structure now checks with Auth that a person actually holds the right post before naming them to a presidency, department head or direction, with a dedicated error when Auth is unavailable.',
-            es: 'Un arreglo entre servicios: Academic Structure ahora le consulta a Auth que la persona de verdad tenga el cargo correcto antes de nombrarla en una presidencia, jefatura de departamento o dirección, con un error propio cuando Auth no está disponible.',
-          },
-        ],
-      },
-      {
-        title: WORKS,
-        text: {
-          en: 'Three Spring Boot services (Auth & Roles, Academic Structure and Evidence Manager) behind Spring Cloud Gateway, with Eureka discovery and a central Config Server. Auth validates university credentials against SIIAU over SOAP and issues JWT access and refresh tokens. No institutional data is shown here.',
-          es: 'Tres servicios Spring Boot (Auth & Roles, Academic Structure y Evidence Manager) detrás de Spring Cloud Gateway, con descubrimiento en Eureka y un Config Server central. Auth valida las credenciales universitarias contra SIIAU por SOAP y emite tokens JWT de acceso y de refresco. Aquí no se muestra ningún dato institucional.',
-        },
-      },
-    ],
-    links: {},
   },
   {
     slug: 'portfolio',

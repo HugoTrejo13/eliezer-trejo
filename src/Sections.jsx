@@ -185,7 +185,7 @@ function Experience() {
 // --- Education: panel como el de César ---
 
 function Education() {
-  const { education, ui } = useContent()
+  const { education, certifications, profile, ui } = useContent()
   return (
     <Section id="education">
       <div ref={reveal} className="reveal grid items-center gap-10 rounded-3xl border border-line bg-surface/60 p-6 sm:p-10 lg:grid-cols-[1fr_1.4fr]">
@@ -216,6 +216,33 @@ function Education() {
               </ul>
             </li>
           ))}
+          <li className="flex flex-col rounded-2xl bg-bg/70 p-6">
+            <div className="flex items-center justify-between gap-4">
+              <h3 className="text-xl leading-snug font-semibold">{ui.certifications}</h3>
+              <a
+                href={profile.credly}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-grass underline-offset-4 hover:underline"
+              >
+                {ui.credly}
+                <Icon name="external" className="size-3.5" />
+              </a>
+            </div>
+            <ul className="mt-4 divide-y divide-line/70">
+              {certifications.map((c) => (
+                <li key={c.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5 first:pt-0 last:pb-0">
+                  <div>
+                    <p className="text-sm font-medium text-ink">{c.name}</p>
+                    <p className="text-xs text-muted">{c.issuer}</p>
+                  </div>
+                  <span className={`text-xs ${c.inProgress ? 'rounded-full border border-gold/40 px-2 py-0.5 text-gold' : 'text-muted'}`}>
+                    {c.meta}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </li>
         </ul>
       </div>
     </Section>
