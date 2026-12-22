@@ -10,8 +10,6 @@ export const profile = {
     en: 'Microservices, cloud infrastructure, and practical automation — built with Java, Spring Boot, and Docker.',
     es: 'Microservicios, infraestructura cloud y automatización práctica con Java, Spring Boot y Docker.',
   },
-  status: { en: 'Incoming SWE Intern @ IBM', es: 'SWE Intern @ IBM · Ene 2027' },
-  statusShort: { en: 'IBM · Jan 2027', es: 'IBM · Ene 2027' },
   location: 'Guadalajara, Mexico',
   email: 'hugo.trejo02@gmail.com',
   linkedin: 'https://linkedin.com/in/hugo-eliezer-trejo',
@@ -125,11 +123,6 @@ export const about = {
       en: 'Having worked directly with engineering teams and enterprise clients, I care as much about clear delivery as clean code.',
       es: 'Al trabajar directo con equipos de ingeniería y clientes reales, valoro tanto la claridad al entregar como la calidad del código.',
     },
-  ],
-  highlights: [
-    { value: '99%', label: { en: 'Faster SAP workflow (5h → <3 min)', es: 'Proceso SAP más rápido (5h → <3 min)' } },
-    { value: '10h/wk', label: { en: 'Manual Azure DevOps work saved', es: 'Ahorradas en gestión Azure DevOps' } },
-    { value: '8+', label: { en: 'Client projects coordinated', es: 'Proyectos de clientes coordinados' } },
   ],
   services: [
     {

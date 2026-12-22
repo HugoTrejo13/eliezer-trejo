@@ -102,15 +102,7 @@ function About() {
           {p}
         </p>
       ))}
-      <dl ref={reveal} className="reveal mt-8 grid divide-y divide-line rounded-2xl border border-line bg-surface/80 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        {about.highlights.map((h) => (
-          <div key={h.value} className="flex items-baseline justify-between gap-4 px-5 py-4 sm:flex-col sm:gap-1.5 sm:px-6 sm:py-5">
-            <dt className="order-2 text-right text-xs leading-snug text-muted sm:order-2 sm:text-left sm:text-sm">{h.label}</dt>
-            <dd className="order-1 shrink-0 font-pixel text-base text-gold sm:text-lg">{h.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <ul className="mt-8 grid gap-3.5 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+      <ul className="mt-10 grid gap-3.5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
         {about.services.map((s, i) => (
           <li key={s.title} ref={reveal} style={{ '--i': i }} className="reveal tilt rounded-2xl bg-gradient-to-br from-gold/60 via-grass/35 to-sonic/45 p-px">
             <div className="flex h-full items-center gap-4 rounded-2xl bg-surface p-4 text-left sm:flex-col sm:items-center sm:gap-0 sm:px-6 sm:py-7 sm:text-center">
