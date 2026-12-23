@@ -171,13 +171,14 @@ function useSuper() {
 const pad = (n, size = 3) => String(n).padStart(size, '0')
 const clock = (s) => `${Math.floor(s / 60)}:${pad(s % 60, 2)}`
 
-function Hud({ rings, onSuper }) {
+function Hud({ rings, onSuper, paused }) {
   const [seconds, setSeconds] = useState(0)
   const taps = useRef({ n: 0, last: 0 })
   useEffect(() => {
+    if (paused) return
     const id = setInterval(() => setSeconds((s) => s + 1), 1000)
     return () => clearInterval(id)
-  }, [])
+  }, [paused])
 
   // 7 toques seguidos (las 7 Chaos Emeralds) activan el modo Super
   const tap = (e) => {
@@ -241,7 +242,7 @@ function LangSign() {
   )
 }
 
-function Navbar({ rings, onSuper }) {
+function Navbar({ rings, onSuper, paused, onPause }) {
   const { profile, nav, ui } = useContent()
   const [open, setOpen] = useState(false)
 
@@ -253,8 +254,8 @@ function Navbar({ rings, onSuper }) {
           {profile.name}
         </a>
 
-        <div className="flex items-center gap-2 md:gap-7">
-          <ul className="hidden items-center gap-7 text-sm text-muted md:flex">
+        <div className="flex items-center gap-2 lg:gap-7">
+          <ul className="hidden items-center gap-7 text-sm text-muted lg:flex">
             {nav.map((item) => (
               <li key={item.id}>
                 <a href={`#${item.id}`} className="transition-colors hover:text-ink">{item.label}</a>
@@ -265,7 +266,7 @@ function Navbar({ rings, onSuper }) {
           <LangSign />
 
           <button
-            className="grid size-11 place-items-center rounded-lg md:hidden"
+            className="grid size-11 place-items-center rounded-lg lg:hidden"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -278,12 +279,24 @@ function Navbar({ rings, onSuper }) {
         </div>
       </nav>
 
-      <div className="mx-auto max-w-6xl px-4 pb-2.5 sm:px-6">
-        <Hud rings={rings} onSuper={onSuper} />
+      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 pb-2.5 sm:px-6">
+        <Hud rings={rings} onSuper={onSuper} paused={paused} />
+        <button
+          type="button"
+          onClick={onPause}
+          aria-label={paused ? ui.resume : ui.pause}
+          title={paused ? ui.resume : ui.pause}
+          className="-my-2 inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-ink hover:text-gold"
+        >
+          <svg viewBox="0 0 16 16" className="size-3 text-gold" fill="currentColor" aria-hidden="true">
+            <path d={paused ? 'M3 1l11 7-11 7Z' : 'M2 1h4v14H2zM10 1h4v14h-4z'} />
+          </svg>
+          {paused ? ui.resume : ui.pause}
+        </button>
       </div>
 
       {open && (
-        <ul id="mobile-menu" className="border-t border-line bg-bg px-4 py-2 md:hidden">
+        <ul id="mobile-menu" className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-line bg-bg px-4 py-2 lg:hidden">
           {nav.map((item) => (
             <li key={item.id}>
               <a href={`#${item.id}`} className="block py-3 text-lg" onClick={() => setOpen(false)}>{item.label}</a>
@@ -321,12 +334,12 @@ function RailRing({ onCollect }) {
 }
 
 // En pantallas grandes (xl) el planeta ocupa todo el alto bajo el header y su columna llega al borde derecho, como en el de César
-function Hero({ onCollect, superMode }) {
+function Hero({ onCollect, superMode, paused }) {
   const { profile, ui } = useContent()
   return (
     <section
       id="top"
-      className="relative mx-auto grid min-h-svh max-w-6xl items-center gap-8 px-4 pt-28 pb-16 sm:px-6 lg:grid-cols-[1.1fr_1fr] xl:max-w-none xl:grid-cols-[36rem_1fr] xl:pt-24 xl:pr-0 xl:pb-0 xl:pl-[calc(50%-34.5rem)]"
+      className="relative mx-auto grid max-w-6xl items-center gap-4 px-4 pt-28 pb-6 sm:gap-8 sm:px-6 sm:pb-12 lg:min-h-svh lg:grid-cols-[1.1fr_1fr] xl:max-w-none xl:grid-cols-[36rem_1fr] xl:pt-24 xl:pr-0 xl:pb-0 xl:pl-[calc(50%-34.5rem)]"
     >
       <div className="flex gap-5">
         <div className="hidden flex-col items-center sm:flex" aria-hidden="true">
@@ -334,9 +347,9 @@ function Hero({ onCollect, superMode }) {
           <span className="h-64 w-1 bg-gradient-to-b from-sonic to-transparent" />
         </div>
 
-        <div>
+        <div className="min-w-0">
           {/* Como César pero invertido: saludo dorado (como los anillos) y el nombre completo con letras tipo logo de Sonic */}
-          <h1 className="text-[2.6rem] font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
+          <h1 className="text-[min(11vw,2.6rem)] font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-[min(6.2vw,4.5rem)]">
             <span className="text-gold">{ui.hello}</span>{' '}
             <span className="sonic-letters">
               Hugo
@@ -344,18 +357,17 @@ function Hero({ onCollect, superMode }) {
               Eliezer Trejo
             </span>
           </h1>
-          <p className="ribbon mt-5 text-[0.625rem] sm:text-[0.8125rem]">{profile.role}</p>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{profile.tagline}</p>
+          <p className="ribbon mt-4 max-w-[min(100%,16rem)] text-center text-[0.5625rem] text-balance sm:max-w-[min(100%,24rem)] sm:text-[0.625rem]">{profile.role}</p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#projects" className="rounded-xl bg-gold px-5 py-3 font-semibold text-bg transition hover:brightness-110">{ui.viewProjects}</a>
-            <a href="#contact" className="rounded-xl border border-line px-5 py-3 font-semibold transition hover:border-grass hover:text-grass">{ui.contactMe}</a>
+          <div className="mt-8 flex flex-wrap items-center gap-3 max-sm:text-sm">
+            <a href="#projects" className="rounded-xl bg-gold px-4 py-3 sm:px-5 font-semibold text-bg transition hover:brightness-110">{ui.viewProjects}</a>
+            <a href="#contact" className="rounded-xl border border-line px-4 py-3 sm:px-5 font-semibold transition hover:border-grass hover:text-grass">{ui.contactMe}</a>
           </div>
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted sm:gap-x-5">
             <a href={profile.github} target="_blank" rel="noreferrer" className="transition-colors hover:text-ink">GitHub</a>
-            <span className="text-line" aria-hidden="true">/</span>
+            <span className="hidden text-line sm:inline" aria-hidden="true">/</span>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" className="transition-colors hover:text-ink">LinkedIn</a>
-            <span className="text-line" aria-hidden="true">/</span>
+            <span className="hidden text-line sm:inline" aria-hidden="true">/</span>
             <a href={profile.credly} target="_blank" rel="noreferrer" className="transition-colors hover:text-ink">{ui.credly}</a>
           </div>
         </div>
@@ -374,7 +386,7 @@ function Hero({ onCollect, superMode }) {
             </div>
           }
         >
-          <Planet onCollect={onCollect} superMode={superMode} />
+          <Planet onCollect={onCollect} superMode={superMode} paused={paused} />
         </Suspense>
       </div>
     </section>
@@ -382,16 +394,17 @@ function Hero({ onCollect, superMode }) {
 }
 
 function Footer() {
-  const { profile, ui } = useContent()
+  const { profile } = useContent()
   return (
     <footer className="border-t border-line">
       <div className="checker h-3 opacity-60" aria-hidden="true" />
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p>© {new Date().getFullYear()} {profile.fullName}. {ui.builtWith}</p>
-        <div className="flex gap-5">
-          <a href={profile.github} className="hover:text-ink">GitHub</a>
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 py-8 pr-16 pl-4 text-sm text-muted sm:pr-20 sm:pl-6 md:flex-row md:items-center md:justify-between">
+        <p>© 2027 {profile.fullName}</p>
+        <div className="flex flex-wrap gap-x-5 gap-y-3">
+          <a href={`mailto:${profile.email}`} className="w-full hover:text-ink sm:w-auto">{profile.email}</a>
           <a href={profile.linkedin} className="hover:text-ink">LinkedIn</a>
-          <a href={`mailto:${profile.email}`} className="hover:text-ink">{ui.email}</a>
+          <a href={profile.github} className="hover:text-ink">GitHub</a>
+          <a href={profile.credly} className="hover:text-ink">Credly</a>
         </div>
       </div>
     </footer>
@@ -475,13 +488,28 @@ export default function App() {
   const superMode = useSuper()
   const { ui } = useContent()
 
+  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+
+  useEffect(() => {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)')
+    const syncMotion = () => setPaused(preference.matches)
+    preference.addEventListener('change', syncMotion)
+    return () => preference.removeEventListener('change', syncMotion)
+  }, [])
+
+  // Al volver desde un caso, el navegador puede buscar el ancla antes de montar React.
+  useEffect(() => {
+    const section = document.getElementById(location.hash.slice(1))
+    section?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   return (
     <>
       <Sky />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-gold focus:px-3 focus:py-2 focus:text-bg">
         {ui.skip}
       </a>
-      <Navbar rings={rings} onSuper={superMode.toggle} />
+      <Navbar rings={rings} onSuper={superMode.toggle} paused={paused} onPause={() => setPaused((value) => !value)} />
       <p role="status" className="pointer-events-none fixed inset-x-0 top-28 z-50 text-center font-pixel text-xs text-gold sm:text-sm">
         {superMode.toggles > 0 && (
           <span key={superMode.toggles} className="toast inline-block rounded-lg border border-gold/40 bg-bg/85 px-4 py-2.5">
@@ -490,7 +518,7 @@ export default function App() {
         )}
       </p>
       <main id="main" className="overflow-x-clip">
-        <Hero onCollect={collect} superMode={superMode.on} />
+        <Hero onCollect={collect} superMode={superMode.on} paused={paused} />
         <Sections />
       </main>
       <Footer />

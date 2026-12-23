@@ -5,11 +5,7 @@
 export const profile = {
   name: 'Hugo Eliezer',
   fullName: 'Hugo Eliezer Trejo',
-  role: { en: 'Backend & Cloud Engineer', es: 'Ingeniero Backend y Cloud' },
-  tagline: {
-    en: 'Microservices, cloud infrastructure, and practical automation — built with Java, Spring Boot, and Docker.',
-    es: 'Microservicios, infraestructura cloud y automatización práctica con Java, Spring Boot y Docker.',
-  },
+  role: { en: 'Software Engineering Intern at IBM', es: 'Practicante de Ingeniería de Software en IBM' },
   location: 'Guadalajara, Mexico',
   email: 'hugo.trejo02@gmail.com',
   linkedin: 'https://linkedin.com/in/hugo-eliezer-trejo',
@@ -19,14 +15,16 @@ export const profile = {
 }
 
 export const nav = [
-  { id: 'about', label: { en: 'About', es: 'Sobre mí' } },
-  { id: 'experience', label: { en: 'Experience', es: 'Experiencia' } },
+  { id: 'about', label: { en: 'Overview', es: 'Resumen' } },
+  { id: 'education', label: { en: 'Education', es: 'Educación' } },
   { id: 'projects', label: { en: 'Projects', es: 'Proyectos' } },
   { id: 'achievements', label: { en: 'Achievements', es: 'Logros' } },
+  { id: 'experience', label: { en: 'Experience', es: 'Experiencia' } },
+  { id: 'stack', label: 'Stack' },
   { id: 'contact', label: { en: 'Contact', es: 'Contacto' } },
 ]
 
-// Textos de la interfaz. Las etiquetas pixel de videojuego (RINGS, TIME, ZONE · ACT, ACT CLEAR!, GAME OVER) se quedan en inglés
+// Textos de la interfaz. Las etiquetas pixel de videojuego (RINGS, TIME, ZONE, ACT CLEAR!, GAME OVER) se quedan en inglés
 export const ui = {
   skip: { en: 'Skip to content', es: 'Saltar al contenido' },
   mainNav: { en: 'Main', es: 'Principal' },
@@ -36,9 +34,13 @@ export const ui = {
   switchLang: { en: 'Cambiar a español', es: 'Switch to English' },
   hello: { en: "Hi, I'm", es: 'Hola, soy' },
   viewProjects: { en: 'View projects', es: 'Ver proyectos' },
-  contactMe: { en: 'Contact me', es: 'Contáctame' },
+  contactMe: { en: 'Contact me', es: 'Contactar' },
+  pause: { en: 'Pause', es: 'Pausar' },
+  resume: { en: 'Resume', es: 'Reanudar' },
+  featured: { en: 'Featured project', es: 'Proyecto destacado' },
+  readCase: { en: 'View case study', es: 'Ver caso completo' },
+  backProjects: { en: 'Back to projects', es: 'Volver a proyectos' },
   credly: { en: 'Credly badges', es: 'Insignias de Credly' },
-  certifications: { en: 'Certifications', es: 'Certificaciones' },
   details: { en: 'Details', es: 'Detalles' },
   stackFilters: [
     { id: 'all', label: { en: 'All', es: 'Todo' } },
@@ -52,17 +54,13 @@ export const ui = {
     es: 'Planeta Green Hill low-poly con anillos dorados en órbita. Haz clic en un anillo para recogerlo.',
   },
   titles: {
-    about: { en: 'Overview.', es: 'Resumen.' },
-    experience: { en: 'Experience.', es: 'Experiencia.' },
-    education: { en: 'Education.', es: 'Educación.' },
-    stack: 'Stack.',
-    projects: { en: 'Projects.', es: 'Proyectos.' },
-    achievements: { en: 'Achievements.', es: 'Logros.' },
-    contact: { en: 'Contact.', es: 'Contacto.' },
-  },
-  educationIntro: {
-    en: 'Academic foundation and verified cloud & developer credentials.',
-    es: 'Base académica y certificaciones de nube y desarrollo.',
+    about: { en: 'Overview', es: 'Resumen' },
+    experience: { en: 'Experience', es: 'Experiencia' },
+    education: { en: 'Education', es: 'Educación' },
+    stack: 'Stack',
+    projects: { en: 'Projects', es: 'Proyectos' },
+    achievements: { en: 'Achievements', es: 'Logros' },
+    contact: { en: 'Contact', es: 'Contacto' },
   },
   projectsIntro: {
     en: 'Selected systems and apps. Open any card for architecture details and my exact role.',
@@ -107,57 +105,13 @@ export const ui = {
     en: 'Green Hill goal signpost. It spins when your message is sent.',
     es: 'Letrero de meta de Green Hill. Gira cuando se envía tu mensaje.',
   },
-  builtWith: { en: 'Built with React and Three.js.', es: 'Hecho con React y Three.js.' },
-  email: { en: 'Email', es: 'Correo' },
   backToTop: { en: 'Back to top', es: 'Volver arriba' },
   notFound: { en: 'Page not found:', es: 'Página no encontrada:' },
 }
 
 export const about = {
-  summary: [
-    {
-      en: 'I focus on the machinery behind the interface: clean service boundaries, automated bottlenecks, and predictable deployments.',
-      es: 'Me enfoco en lo que sostiene el software detrás de la interfaz: límites claros entre servicios, automatizar cuellos de botella y despliegues predecibles.',
-    },
-    {
-      en: 'Having worked directly with engineering teams and enterprise clients, I care as much about clear delivery as clean code.',
-      es: 'Al trabajar directo con equipos de ingeniería y clientes reales, valoro tanto la claridad al entregar como la calidad del código.',
-    },
-  ],
-  services: [
-    {
-      icon: 'server',
-      title: { en: 'Microservices & APIs', es: 'Microservicios y APIs' },
-      text: {
-        en: 'Stateless auth, API gateways, and event-driven Java services.',
-        es: 'Auth sin estado, API gateways y servicios en Java por eventos.',
-      },
-    },
-    {
-      icon: 'cloud',
-      title: { en: 'Cloud & Delivery', es: 'Nube y despliegue' },
-      text: {
-        en: 'Containers, Linux environments, and automated CI/CD.',
-        es: 'Contenedores, entornos Linux y automatización CI/CD.',
-      },
-    },
-    {
-      icon: 'database',
-      title: { en: 'Data & Persistence', es: 'Datos y persistencia' },
-      text: {
-        en: 'Relational schemas, document stores, and exact server-side math.',
-        es: 'Esquemas relacionales, bases documentales y cálculo preciso.',
-      },
-    },
-    {
-      icon: 'board',
-      title: { en: 'Technical Delivery', es: 'Entrega técnica' },
-      text: {
-        en: 'Backlog workflows, sprint capacity, and client alignment.',
-        es: 'Flujos de backlog, capacidad de sprint y alineación con clientes.',
-      },
-    },
-  ],
+  en: "Hi, I’m Hugo. I study computer systems engineering at the University of Guadalajara. I like working on backend systems, exploring the cloud and figuring out how to automate the tasks people do over and over.",
+  es: 'Hola, soy Hugo. Estudio Ingeniería en Sistemas Computacionales en la Universidad de Guadalajara. Me gustan el backend y la nube, y disfruto encontrar formas de automatizar esas tareas que hacemos una y otra vez.',
 }
 
 export const experience = [
@@ -205,54 +159,14 @@ export const experience = [
   },
 ]
 
-export const education = [
-  {
-    degree: { en: 'B.S. Computer Science Engineering', es: 'Ingeniería en Ciencias Computacionales' },
-    school: 'Universidad de Guadalajara',
-    campus: 'CUTONALÁ',
-    date: '2024 – 2027',
-    details: [
-      { en: 'GPA 94.13/100', es: 'Promedio 94.13/100' },
-      { en: '6th semester', es: '6.º semestre' },
-      { en: 'Expected graduation: Dec 2027', es: 'Egreso previsto: dic 2027' },
-    ],
-  },
-]
-
-export const certifications = [
-  {
-    name: 'AWS Certified Cloud Practitioner',
-    issuer: 'Amazon Web Services',
-    meta: { en: 'Feb 2026 – Feb 2029', es: 'Feb 2026 – Feb 2029' },
-  },
-  {
-    name: 'Google Prompting Essentials (Specialization)',
-    issuer: 'Google',
-    meta: { en: 'Completed Jun 2026', es: 'Completada jun 2026' },
-  },
-  {
-    name: 'Claude Code in Action',
-    issuer: 'Anthropic',
-    meta: { en: 'AI Developer Tools', es: 'AI Developer Tools' },
-  },
-  {
-    name: 'Scrum Fundamentals Certified (SFC)',
-    issuer: 'SCRUMstudy',
-    meta: { en: 'Completed', es: 'Completada' },
-  },
-  {
-    name: 'Oracle Java Foundations',
-    issuer: 'Oracle University',
-    meta: { en: 'In progress', es: 'En curso' },
-    inProgress: true,
-  },
-  {
-    name: 'MongoDB Java Developer Path',
-    issuer: 'MongoDB University',
-    meta: { en: 'In progress', es: 'En curso' },
-    inProgress: true,
-  },
-]
+export const education = {
+  degree: { en: 'Computer Systems Engineering', es: 'Ingeniería en Sistemas Computacionales' },
+  school: 'Universidad de Guadalajara',
+  logo: '/media/udg.png',
+  campus: 'CUTonalá',
+  date: '2024–2028',
+  semester: { en: '7th semester', es: 'Séptimo semestre' },
+}
 
 // Logos de devicon (MIT), servidos desde jsDelivr con versión fija
 const devicon = (path) => `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${path}.svg`
@@ -286,54 +200,73 @@ export const stack = [
 const BUILT = { en: 'What I built', es: 'Lo que hice' }
 const WORKS = { en: 'How it works', es: 'Cómo funciona' }
 
-// Proyectos de código. cover: imagen, o un diagrama de arquitectura dibujado en Sections.jsx
-export const projects = [
-  {
-    slug: 'monpoint',
-    name: 'MonPoint',
-    subtitle: { en: 'Point of sale: monolith to microservices', es: 'Punto de venta: de monolito a microservicios' },
-    team: { en: 'Team of 3 · I built 4 of the services', es: 'Equipo de 3 · hice 4 de los servicios' },
-    date: { en: 'Aug 2026 – Nov 2026', es: 'Ago 2026 – Nov 2026' },
-    summary: {
-      en: 'Re-engineered a JavaFX point-of-sale app into six event-driven Spring Boot services. I built auth, the gateway, Eureka and reports.',
-      es: 'Reingeniería de una app de punto de venta en JavaFX hacia seis servicios Spring Boot orientados a eventos. Yo hice auth, el gateway, Eureka y reports.',
+export const monpoint = {
+  path: '/projects/monpoint',
+  name: 'MonPoint',
+  subtitle: {
+    en: 'From desktop checkout to six microservices',
+    es: 'De un punto de venta de escritorio a seis microservicios',
+  },
+  team: { en: 'Academic project', es: 'Proyecto académico' },
+  date: { en: 'Aug – Nov 2026', es: 'Ago – Nov 2026' },
+  summary: {
+    en: 'Our team of three moved a point-of-sale system from JavaFX to Spring Boot. I built four components covering authentication, reporting, API routing and service discovery.',
+    es: 'Entre tres migramos un punto de venta de JavaFX a Spring Boot. Desarrollé cuatro componentes para autenticar usuarios, generar reportes, dirigir peticiones y localizar servicios.',
+  },
+  services: [
+    { name: { en: 'Auth', es: 'Acceso' }, mine: true },
+    { name: 'Stock' },
+    { name: { en: 'Sales', es: 'Ventas' } },
+    { name: { en: 'Clients', es: 'Clientes' } },
+    { name: { en: 'Reports', es: 'Reportes' }, mine: true },
+    { name: { en: 'Alerts', es: 'Avisos' } },
+  ],
+  links: { code: 'https://github.com/MopGEN/MonPoint' },
+  problem: {
+    title: { en: 'The challenge', es: 'El reto' },
+    text: {
+      en: 'For this university project, we started with a desktop application built with JavaFX, Hibernate and MariaDB. Our goal was to move sales, inventory and reporting to the web while keeping a single entry point for the browser.',
+      es: 'En este proyecto universitario partimos de una aplicación de escritorio con JavaFX, Hibernate y MariaDB. El reto era llevar las ventas, el inventario y los reportes a la web con un único punto de acceso para el navegador.',
     },
-    tags: ['Java 21', 'Spring Boot', 'Spring Security', 'JWT', 'RabbitMQ', 'MongoDB', 'Eureka', 'API Gateway', 'Docker'],
-    cover: { diagram: 'monpoint' },
-    photos: [],
-    sections: [
+  },
+  contribution: {
+    title: { en: 'My contribution', es: 'Mi aporte' },
+    points: [
       {
-        title: BUILT,
-        points: [
-          {
-            en: 'ms-auth, complete: stateless login with Spring Security and JWT, roles, password rules, an audit trail and auth events published to RabbitMQ. Errors follow RFC 9457. Covered by 68 automated tests and a 21/21 Postman suite.',
-            es: 'ms-auth completo: login sin estado con Spring Security y JWT, roles, reglas de contraseña, bitácora de auditoría y eventos de autenticación publicados en RabbitMQ. Los errores siguen el RFC 9457. Cubierto por 68 pruebas automatizadas y una suite de Postman 21/21.',
-          },
-          {
-            en: 'The Eureka service registry and the API Gateway, which verifies the JWT and routes every request through Eureka, with no session state.',
-            es: 'El registro de servicios Eureka y el API Gateway, que verifica el JWT y enruta cada petición a través de Eureka, sin estado de sesión.',
-          },
-          {
-            en: 'ms-reports: turns RabbitMQ sales events into insights for store owners. It projects sales, products and customers, aggregates sales for charts and generates PDF tickets, histories and listings.',
-            es: 'ms-reports: convierte los eventos de venta de RabbitMQ en información útil para los dueños de la tienda. Proyecta ventas, productos y clientes, agrega las ventas para gráficas y genera tickets, historiales y listados en PDF.',
-          },
-          {
-            en: 'The Docker Compose setup that brings the whole system up with one command.',
-            es: 'La configuración de Docker Compose que levanta todo el sistema con un solo comando.',
-          },
-          { en: 'I used LLM-supported development on selected tasks.', es: 'Usé desarrollo apoyado por LLM en tareas puntuales.' },
-        ],
+        en: 'I built stateless sign-in with Spring Security and JWT. The service manages roles, enforces password rules, logs activity and returns errors in RFC 9457 format.',
+        es: 'Implementé el inicio de sesión sin estado con Spring Security y JWT. El servicio gestiona roles, aplica reglas de contraseñas, registra la actividad y devuelve errores en formato RFC 9457.',
       },
       {
-        title: WORKS,
-        text: {
-          en: 'Six domain services (auth, inventory, sales, customers, reports and notifications), each with its own MongoDB database. No service calls another over HTTP: they publish and react to RabbitMQ events, which is why a sale is accepted as pending and confirmed afterwards. The browser only talks to the gateway. It replaces a JavaFX 21 + Hibernate + MariaDB desktop monolith.',
-          es: 'Seis servicios de dominio (auth, inventario, ventas, clientes, reportes y notificaciones), cada uno con su propia base de datos MongoDB. Ningún servicio llama a otro por HTTP: publican y reaccionan a eventos de RabbitMQ, por eso una venta se acepta como pendiente y se confirma después. El navegador solo habla con el gateway. Reemplaza un monolito de escritorio en JavaFX 21 + Hibernate + MariaDB.',
-        },
+        en: 'I set up Eureka and the API gateway. The gateway checks each token and uses the registry to locate the right service.',
+        es: 'Configuré Eureka y el API Gateway. El gateway verifica cada token y consulta el registro para localizar el servicio correspondiente.',
+      },
+      {
+        en: 'I built the reporting service that turns sales events into charts, receipts and PDF reports for store owners.',
+        es: 'Desarrollé el servicio de reportes que convierte los eventos de venta en gráficas, tickets e informes en PDF para los dueños de la tienda.',
+      },
+      {
+        en: 'I configured Docker Compose so the team could start the entire system with one command.',
+        es: 'Configuré Docker Compose para que el equipo pudiera iniciar todo el sistema con un solo comando.',
       },
     ],
-    links: { code: 'https://github.com/MopGEN/MonPoint' },
+    note: { en: 'I used language models for selected development tasks.', es: 'Usé modelos de lenguaje en tareas puntuales de desarrollo.' },
   },
+  architecture: {
+    title: { en: 'How a sale works', es: 'Cómo se procesa una venta' },
+    text: {
+      en: 'The browser sends a sale to the gateway. The sales service accepts it as pending and publishes an event. Services exchange events through RabbitMQ, so confirmation comes later. Each of the six domain services has its own MongoDB database.',
+      es: 'El navegador envía la venta al gateway. El servicio de ventas la recibe como pendiente y publica un evento. Los servicios intercambian eventos mediante RabbitMQ, por lo que la confirmación llega después. Cada uno de los seis servicios de dominio tiene su propia base de datos MongoDB.',
+    },
+  },
+  evidence: {
+    title: { en: 'Authentication tests', es: 'Pruebas de autenticación' },
+    tests: { en: '68 automated tests for authentication', es: '68 pruebas automatizadas de autenticación' },
+    postman: { en: '21/21 Postman checks passed', es: '21/21 comprobaciones en Postman superadas' },
+  },
+}
+
+// Proyectos de la galería. La portada puede ser una imagen o un diagrama.
+export const projects = [
   {
     slug: 'sea',
     name: 'SEA',

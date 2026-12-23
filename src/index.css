@@ -36,6 +36,52 @@ body {
   @apply font-sans text-ink antialiased;
 }
 
+.case-study section {
+  @apply grid gap-4 border-t border-line py-9 leading-7 text-[#bec7df] md:grid-cols-[1fr_2.5fr] md:gap-12 md:py-12;
+}
+.case-study h2 {
+  @apply text-2xl font-semibold tracking-tight text-ink;
+}
+
+/* El diagrama se adapta al ancho de la tarjeta y al de la página del caso. */
+.architecture {
+  @apply rounded-xl border border-line bg-[#0b1126] px-3 py-5 text-center text-xs leading-normal font-medium text-ink sm:p-6;
+  container-type: inline-size;
+}
+.architecture div > span {
+  @apply flex min-h-10 items-center justify-center rounded-lg border border-[#43538b] bg-line;
+}
+.architecture .mine {
+  @apply rounded-md border border-gold bg-gold/10 text-[#ffe08a];
+}
+.architecture .gateway {
+  position: relative;
+}
+.gateway::before, .gateway::after {
+  content: "";
+  position: absolute;
+  width: 0.75rem;
+  border-top: 1px solid var(--color-muted);
+}
+.gateway::before { right: 100%; }
+.gateway::after { left: 100%; border-top-style: dashed; }
+.architecture .services {
+  @apply relative my-6 grid grid-cols-3 gap-2 rounded-xl border border-dashed border-muted/60 p-2;
+}
+.services::before, .services::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: 1.5rem;
+  border-left: 1px solid var(--color-muted);
+}
+.services::before { bottom: 100%; }
+.services::after { top: 100%; }
+@container (min-width: 29rem) {
+  .architecture .services { grid-template-columns: repeat(6, 1fr); }
+  .architecture div, .architecture p, .architecture figcaption { font-size: 0.875rem; }
+}
+
 /* Canvas fijo del cielo nocturno (Sky en App.jsx). 100lvh: no cambia de tamaño
    cuando la barra del navegador del celular aparece o desaparece al hacer scroll */
 .stars {
@@ -86,10 +132,6 @@ body {
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
-
-/* Tarjetas de About: leve inclinación al pasar el mouse */
-.tilt { transition: transform 0.25s ease; }
-.tilt:hover { transform: perspective(800px) rotateX(4deg) rotateY(-4deg) translateY(-4px); }
 
 /* Monitor de item de Sonic: caja gris, pantalla clara con el logo, patitas */
 .monitor-box {
@@ -223,15 +265,15 @@ html:has(.detail[open]) { overflow: hidden; }
 /* Listón rojo del logo de Sonic ("THE HEDGEHOG") para el puesto */
 .ribbon {
   display: inline-block;
-  padding: 0.7em 2.2em 0.8em;
-  background: #e0242c;
+  padding: 0.45em 1.35em 0.5em;
+  background: #b7202b;
   color: #fff;
   font-family: var(--font-pixel);
-  line-height: 1;
-  letter-spacing: 0.05em;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
   text-transform: uppercase;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 1em) 50%, 100% 100%, 0 100%, 1em 50%);
-  box-shadow: inset 0 -0.3em 0 rgb(0 0 0 / 0.25);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.65em) 50%, 100% 100%, 0 100%, 0.65em 50%);
+  box-shadow: inset 0 -0.15em 0 rgb(0 0 0 / 0.25);
 }
 
 /* Anillo arriba de la línea del hero: se balancea sin quedar de canto y se recoge con clic */
@@ -315,6 +357,5 @@ html:has(.detail[open]) { overflow: hidden; }
   html { scroll-behavior: auto; }
   .ring-spin, .blink, .starpost-on, .act-clear, .detail[open], .monitor:hover .monitor-box, .boing *, .game-over span, .rail-ring svg, .coin-got::after { animation: none; }
   .toast { animation: fade-out 0.5s 1.8s forwards; }
-  .tilt:hover { transform: none; }
   .planet-glow::before { transition: none; }
 }

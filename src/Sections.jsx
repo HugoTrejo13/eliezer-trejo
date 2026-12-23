@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { useContent } from './i18n.js'
+import { useContent, useLang } from './i18n.js'
 
 const Goal = lazy(() => import('./Goal.jsx'))
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY
@@ -42,10 +42,7 @@ const reveal = (el) => {
 // --- Íconos en línea (sin librerías) ---
 
 const PATHS = {
-  server: <><rect x="4" y="4" width="16" height="6" rx="1.5" /><rect x="4" y="14" width="16" height="6" rx="1.5" /><path d="M8 7h.01M8 17h.01" /></>,
   cloud: <path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.3 4.4 4.4 0 0 0 7 18z" />,
-  database: <><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" /></>,
-  board: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16M15 4v16M5.5 8h1.5M11.5 8h1.5M11.5 11h1.5M17.5 8h1" /></>,
   external: <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   left: <path d="M15 5l-7 7 7 7" />,
@@ -73,19 +70,18 @@ function Icon({ name, className = 'size-5' }) {
   )
 }
 
-// Encabezado al estilo César: rótulo chico (aquí en pixel) + título grande con punto
 function Heading({ zone, title, children, center }) {
   return (
     <div ref={reveal} className={`reveal reveal-down ${center ? 'text-center' : ''}`}>
-      <p className="font-pixel text-[10px] text-grass sm:text-[11px]">{zone}</p>
-      <h2 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">{title}</h2>
+      {zone && <p className="mb-3 font-pixel text-[10px] text-grass sm:text-[11px]">{zone}</p>}
+      <h2 className="sonic-letters text-4xl font-extrabold tracking-tight sm:text-5xl">{title}</h2>
       {children && <p className={`mt-5 max-w-3xl leading-relaxed text-muted ${center ? 'mx-auto' : ''}`}>{children}</p>}
     </div>
   )
 }
 
-const Section = ({ id, children, className = '' }) => (
-  <section id={id} className={`mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24 ${className}`}>
+const Section = ({ id, children, className = '', padding = 'py-20 sm:py-24' }) => (
+  <section id={id} className={`mx-auto max-w-6xl px-4 sm:px-6 ${padding} ${className}`}>
     {children}
   </section>
 )
@@ -95,29 +91,12 @@ const Section = ({ id, children, className = '' }) => (
 function About() {
   const { about, ui } = useContent()
   return (
-    <Section id="about">
-      <Heading zone="ABOUT ZONE · ACT 1" title={ui.titles.about} />
-      {about.summary.map((p) => (
-        <p key={p.slice(0, 20)} ref={reveal} className="reveal mt-5 max-w-3xl leading-relaxed text-muted">
-          {p}
-        </p>
-      ))}
-      <ul className="mt-10 grid gap-3.5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-        {about.services.map((s, i) => (
-          <li key={s.title} ref={reveal} style={{ '--i': i }} className="reveal tilt rounded-2xl bg-gradient-to-br from-gold/60 via-grass/35 to-sonic/45 p-px">
-            <div className="flex h-full items-center gap-4 rounded-2xl bg-surface p-4 text-left sm:flex-col sm:items-center sm:gap-0 sm:px-6 sm:py-7 sm:text-center">
-              <span className="grid size-11 flex-none place-items-center rounded-full bg-bg text-gold sm:size-14">
-                <Icon name={s.icon} className="size-5 sm:size-7" />
-              </span>
-              <div className="min-w-0">
-                <h3 className="text-base font-bold sm:mt-5 sm:text-lg">{s.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted sm:mt-2">{s.text}</p>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </Section>
+    <section id="about" className="mx-auto max-w-6xl px-4 pt-6 pb-4 sm:px-6 sm:pt-10">
+      <Heading zone="ABOUT ZONE" title={ui.titles.about} />
+      <p ref={reveal} className="reveal mt-5 max-w-3xl text-base leading-relaxed text-[#bec7df] sm:text-lg">
+        {about}
+      </p>
+    </section>
   )
 }
 
@@ -187,8 +166,8 @@ function Job({ job, index }) {
 function Experience() {
   const { experience, ui } = useContent()
   return (
-    <Section id="experience">
-      <Heading zone="WORK ZONE · ACT 2" title={ui.titles.experience} center />
+    <Section id="experience" padding="pt-10 pb-20 sm:pt-12 sm:pb-24">
+      <Heading zone="WORK ZONE" title={ui.titles.experience} center />
       <ol className="relative mt-14 space-y-12">
         <span className="absolute top-2 bottom-0 left-5 w-[3px] -translate-x-1/2 rounded bg-gradient-to-b from-gold via-line to-transparent md:left-1/2" aria-hidden="true" />
         {experience.map((job, i) => (
@@ -199,71 +178,19 @@ function Experience() {
   )
 }
 
-// --- Education: panel como el de César ---
+// --- Education ---
 
 function Education() {
-  const { education, certifications, profile, ui } = useContent()
+  const { education, ui } = useContent()
   return (
-    <Section id="education">
-      <div ref={reveal} className="reveal grid items-center gap-10 rounded-3xl border border-line bg-surface/60 p-6 sm:p-10 lg:grid-cols-[1fr_1.4fr]">
-        <Heading zone="SCHOOL ZONE · ACT 3" title={ui.titles.education}>
-          {ui.educationIntro}
-        </Heading>
-        <ul className="grid gap-5">
-          {education.map((e) => (
-            <li key={e.degree} className="flex flex-col rounded-2xl bg-bg/70 p-6">
-              <h3 className="text-xl leading-snug font-semibold">{e.degree}</h3>
-              <div className="mt-6 flex items-end justify-between gap-4">
-                <div>
-                  <p className="font-semibold">
-                    <span className="text-grass">@</span> {e.school}
-                  </p>
-                  <p className="text-sm text-muted">
-                    Campus {e.campus} · {e.date}
-                  </p>
-                </div>
-                <img src="/favicon.svg" alt="" className="size-10 flex-none" />
-              </div>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {e.details.map((d) => (
-                  <li key={d} className="rounded-full border border-line px-3 py-1 text-xs text-ink/90">
-                    {d}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-          <li className="flex flex-col rounded-2xl bg-bg/70 p-6">
-            <div className="flex items-center justify-between gap-4">
-              <h3 className="text-xl leading-snug font-semibold">{ui.certifications}</h3>
-              <a
-                href={profile.credly}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-grass underline-offset-4 hover:underline"
-              >
-                {ui.credly}
-                <Icon name="external" className="size-3.5" />
-              </a>
-            </div>
-            <ul className="mt-4 divide-y divide-line/70">
-              {certifications.map((c) => (
-                <li key={c.name} className="flex flex-col gap-1 py-2.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                  <div className="flex items-start gap-2.5">
-                    <span className={`mt-1.5 size-1.5 flex-none rounded-full ${c.inProgress ? 'bg-gold' : 'bg-grass'}`} aria-hidden="true" />
-                    <div>
-                      <p className="text-sm font-medium text-ink">{c.name}</p>
-                      <p className="text-xs text-muted">{c.issuer}</p>
-                    </div>
-                  </div>
-                  <span className={`self-start text-xs sm:self-center ${c.inProgress ? 'ml-4 rounded-full border border-gold/40 px-2 py-0.5 text-gold sm:ml-0' : 'pl-4 text-muted sm:pl-0'}`}>
-                    {c.meta}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </li>
-        </ul>
+    <Section id="education" padding="pt-8 pb-4 sm:pt-12 sm:pb-6">
+      <Heading zone="SCHOOL ZONE" title={ui.titles.education} />
+      <div ref={reveal} className="reveal mt-6 flex max-w-3xl flex-col gap-5 rounded-2xl border border-line bg-surface/60 p-5 sm:flex-row sm:items-center sm:gap-8 sm:p-6">
+        <img src={education.logo} alt={education.school} width="2038" height="705" loading="lazy" className="h-auto w-48 max-w-full shrink-0" />
+        <div>
+          <h3 className="text-xl leading-snug font-semibold">{education.degree}</h3>
+          <p className="mt-2 text-sm text-muted">Campus {education.campus} · {education.date} · {education.semester}</p>
+        </div>
       </div>
     </Section>
   )
@@ -329,36 +256,29 @@ function Node({ x, y, w = 64, h = 26, label, mine, small }) {
   )
 }
 
+function MonPointDiagram() {
+  const { ui, monpoint } = useContent()
+  return (
+    <figure className="architecture" aria-label={ui.diagram(monpoint.name)}>
+      <div className="grid grid-cols-3 items-center gap-3">
+        <span>{ui.browser}</span>
+        <span className="gateway mine">Gateway</span>
+        <span className="mine">Eureka</span>
+      </div>
+      <div className="services">
+        {monpoint.services.map(({ name, mine }) => (
+          <span key={name} className={mine ? 'mine' : ''}>{name}</span>
+        ))}
+      </div>
+      <p className="rounded-lg border border-sonic/70 bg-sonic/15 px-2 py-2">{ui.bus}</p>
+      <figcaption className="mt-4 inline-flex items-center gap-2 text-gold">
+        <span className="mine size-3" /> {ui.myPart}
+      </figcaption>
+    </figure>
+  )
+}
+
 const DIAGRAMS = {
-  // MonPoint: navegador → gateway → 6 servicios con su Mongo, unidos por eventos en RabbitMQ. Míos: auth y reports
-  monpoint: ({ ui }) => {
-    const services = ['auth', 'stock', 'sales', 'clients', 'reports', 'alerts']
-    const mine = ['auth', 'reports']
-    return (
-      <>
-        <Node x={12} y={14} w={72} label={ui.browser} />
-        <Node x={128} y={14} label="Gateway" mine />
-        <Node x={244} y={14} label="Eureka" mine />
-        <path d="M84 27h44" stroke="#8e97b5" strokeWidth="1.5" />
-        <path d="M160 40v20M34 60h252" stroke="#8e97b5" strokeWidth="1.2" strokeDasharray="3 3" />
-        {services.map((s, i) => {
-          const x = 12 + i * 50
-          return (
-            <g key={s}>
-              <path d={`M${x + 22} 60v18M${x + 22} 112v38`} stroke={mine.includes(s) ? '#ffc93c' : '#8e97b5'} strokeWidth="1.2" />
-              <Node x={x} y={78} w={44} h={34} label={s} mine={mine.includes(s)} small />
-            </g>
-          )
-        })}
-        <rect x="12" y="150" width="296" height="18" rx="9" fill="rgba(47,107,255,0.25)" stroke="#2f6bff" />
-        <text x="160" y="162.5" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#cfdcff">
-          {ui.bus}
-        </text>
-        <rect x="134" y="180" width="8" height="8" rx="2" {...MINE} />
-        <text x="148" y="187.5" fontSize="8.5" fill="#ffe08a">{ui.myPart}</text>
-      </>
-    )
-  },
   // SEA: navegador → gateway → 3 servicios; míos: Evidence Manager y la consulta de Academic Structure a Auth
   sea: ({ ui }) => (
     <>
@@ -466,13 +386,30 @@ function Card({ item, index, onOpen, wide }) {
 }
 
 function Projects({ onOpen }) {
-  const { projects, ui } = useContent()
+  const { projects, monpoint, ui } = useContent()
   return (
     <Section id="projects">
       <Heading zone="PROJECT ZONE" title={ui.titles.projects}>
         {ui.projectsIntro}
       </Heading>
-      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <article className="group relative mt-8 grid items-center gap-6 rounded-3xl border border-line bg-surface p-5 transition hover:border-gold/60 sm:p-8 lg:grid-cols-2 lg:gap-10 lg:p-10">
+        <div>
+          <p className="text-sm font-semibold tracking-wider text-gold uppercase">{ui.featured}</p>
+          <h3 className="mt-3 text-4xl font-bold tracking-tight">{monpoint.name}</h3>
+          <p className="mt-3 text-xl leading-snug font-medium">{monpoint.subtitle}</p>
+          <p className="mt-4 leading-relaxed text-[#bec7df]">{monpoint.summary}</p>
+          <p className="mt-4 text-sm font-medium text-grass">{monpoint.evidence.tests}</p>
+          <a
+            href={monpoint.path}
+            className="mt-7 inline-flex items-center gap-2 rounded-xl bg-gold px-5 py-3 font-semibold text-bg after:absolute after:inset-0 after:rounded-3xl group-hover:bg-[#ffda77]"
+          >
+            {ui.readCase}
+            <Icon name="right" className="size-4" />
+          </a>
+        </div>
+        <MonPointDiagram />
+      </article>
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
         {projects.map((p, i) => (
           <Card key={p.slug} item={p} index={i} onOpen={onOpen} />
         ))}
@@ -481,11 +418,88 @@ function Projects({ onOpen }) {
   )
 }
 
+export function MonPointPage() {
+  const { profile, monpoint, ui } = useContent()
+  const { lang, setLang } = useLang()
+  const { problem, contribution, architecture, evidence } = monpoint
+
+  useEffect(() => {
+    document.title = `${monpoint.name} | ${profile.fullName}`
+    document.querySelector('meta[name="description"]').content = monpoint.summary
+    document.querySelector('link[rel="canonical"]').href = new URL(monpoint.path, 'https://eliezertrejo.lat')
+  }, [monpoint, profile])
+
+  return (
+    <div className="mx-auto max-w-5xl px-5 sm:px-8">
+      <nav className="flex items-center justify-between gap-4 border-b border-line py-4 text-sm font-medium" aria-label={ui.mainNav}>
+        <a href="/#projects" className="inline-flex items-center gap-2 py-2 hover:text-gold">
+          <Icon name="left" className="size-4" /> {ui.backProjects}
+        </a>
+        <button
+          type="button"
+          onClick={() => setLang(lang === 'en' ? 'es' : 'en')}
+          aria-label={ui.switchLang}
+          lang={lang === 'en' ? 'es' : 'en'}
+          className="min-h-11 cursor-pointer rounded-lg border border-line px-4 hover:border-gold"
+        >
+          {lang === 'en' ? 'Español' : 'English'}
+        </button>
+      </nav>
+      <main className="case-study">
+        <header className="py-12 sm:py-16">
+          <p className="text-sm font-medium text-gold">
+            {profile.fullName} · {monpoint.team} <span className="mt-1 block sm:mt-0 sm:inline sm:before:content-['·_']">{monpoint.date}</span>
+          </p>
+          <h1 className="mt-4 text-5xl font-bold tracking-tight sm:text-7xl">{monpoint.name}</h1>
+          <p className="mt-4 max-w-3xl text-2xl leading-snug font-medium sm:text-3xl">{monpoint.subtitle}</p>
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#bec7df]">{monpoint.summary}</p>
+        </header>
+        <section>
+          <h2>{problem.title}</h2>
+          <p>{problem.text}</p>
+        </section>
+        <section>
+          <h2>{contribution.title}</h2>
+          <div>
+            <ul className="list-disc space-y-4 pl-5 marker:text-gold">
+              {contribution.points.map((point) => <li key={point}>{point}</li>)}
+            </ul>
+            <p className="mt-6 text-sm text-muted">{contribution.note}</p>
+          </div>
+        </section>
+        <section>
+          <h2>{architecture.title}</h2>
+          <div>
+            <p>{architecture.text}</p>
+            <div className="mt-6">
+              <MonPointDiagram />
+            </div>
+          </div>
+        </section>
+        <section>
+          <h2>{evidence.title}</h2>
+          <div>
+            <p className="font-semibold text-ink">{evidence.tests}</p>
+            <p>{evidence.postman}</p>
+            <a href={monpoint.links.code} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gold px-5 py-3 font-semibold text-bg hover:brightness-110">
+              <Icon name="github" /> {ui.viewCode} <Icon name="external" className="size-4" />
+            </a>
+          </div>
+        </section>
+      </main>
+      <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-line py-8 font-medium">
+        <a href="/#projects" className="hover:text-gold">{ui.backProjects}</a>
+        <a href="/#contact" className="text-gold hover:underline">{ui.contactMe}</a>
+      </footer>
+    </div>
+  )
+}
+
 function Achievements({ onOpen }) {
   const { achievements, ui } = useContent()
   const single = achievements.length === 1
   return (
-    <Section id="achievements">
+    <Section id="achievements" padding="pt-20 pb-10 sm:pt-24 sm:pb-12">
       <Heading zone="ACHIEVEMENT ZONE" title={ui.titles.achievements}>
         {ui.achievementsIntro}
       </Heading>
@@ -722,11 +736,11 @@ export default function Sections() {
   return (
     <>
       <About />
-      <Experience />
       <Education />
-      <Stack />
       <Projects onOpen={setOpen} />
       <Achievements onOpen={setOpen} />
+      <Experience />
+      <Stack />
       <Contact />
       {open && <Detail key={open.slug} item={open} onClose={() => setOpen(null)} />}
     </>

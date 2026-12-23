@@ -574,13 +574,16 @@ function FitWidth() {
 }
 
 // memo: el contador de anillos re-renderiza App, pero el canvas no necesita re-renderizarse
-export default memo(function Planet({ onCollect, superMode }) {
+export default memo(function Planet({ onCollect, superMode, paused }) {
   const wrap = useRef()
   const [visible, setVisible] = useState(true)
-  const [{ mobile, motion }] = useState(() => ({
-    mobile: matchMedia('(max-width: 767px)').matches,
-    motion: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1,
-  }))
+  const [mobile] = useState(() => matchMedia('(max-width: 767px)').matches)
+  // Al pausar, conserva la posición de los objetos. Al iniciar en pausa, omite la entrada.
+  const [started, setStarted] = useState(!paused)
+  useEffect(() => {
+    if (!paused) setStarted(true)
+  }, [paused])
+  const motion = started ? 1 : 0
 
   // No renderiza mientras el hero no está en pantalla
   useEffect(() => {
@@ -590,10 +593,10 @@ export default memo(function Planet({ onCollect, superMode }) {
   }, [])
 
   return (
-    <div ref={wrap} className="absolute inset-0">
+    <div ref={wrap} className="absolute inset-0" inert={paused}>
       <Canvas
         flat
-        frameloop={visible ? 'always' : 'never'}
+        frameloop={!visible ? 'never' : paused ? 'demand' : 'always'}
         dpr={[1, mobile ? 1.5 : 2]}
         camera={{ position: [0, 0.3, 8.2], fov: FOV }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
@@ -613,7 +616,7 @@ export default memo(function Planet({ onCollect, superMode }) {
           opacity={superMode ? 1 : 0.8}
         />
         {/* Arrastrar para girar solo en escritorio: en celular bloquearía el scroll */}
-        {!mobile && <OrbitControls enableZoom={false} enablePan={false} minPolarAngle={Math.PI / 3} maxPolarAngle={(2 * Math.PI) / 3} />}
+        {!mobile && <OrbitControls enabled={!paused} enableZoom={false} enablePan={false} minPolarAngle={Math.PI / 3} maxPolarAngle={(2 * Math.PI) / 3} />}
       </Canvas>
     </div>
   )
