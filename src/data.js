@@ -15,7 +15,7 @@ export const profile = {
 }
 
 export const nav = [
-  { id: 'about', label: { en: 'Overview', es: 'Resumen' } },
+  { id: 'about', label: 'Overview' },
   { id: 'education', label: { en: 'Education', es: 'Educación' } },
   { id: 'projects', label: { en: 'Projects', es: 'Proyectos' } },
   { id: 'achievements', label: { en: 'Achievements', es: 'Logros' } },
@@ -54,7 +54,7 @@ export const ui = {
     es: 'Planeta Green Hill low-poly con anillos dorados en órbita. Haz clic en un anillo para recogerlo.',
   },
   titles: {
-    about: { en: 'Overview', es: 'Resumen' },
+    about: 'Overview',
     experience: { en: 'Experience', es: 'Experiencia' },
     education: { en: 'Education', es: 'Educación' },
     stack: 'Stack',
@@ -109,10 +109,7 @@ export const ui = {
   notFound: { en: 'Page not found:', es: 'Página no encontrada:' },
 }
 
-export const about = {
-  en: "Hi, I’m Hugo. I study computer systems engineering at the University of Guadalajara. I like working on backend systems, exploring the cloud and figuring out how to automate the tasks people do over and over.",
-  es: 'Hola, soy Hugo. Estudio Ingeniería en Sistemas Computacionales en la Universidad de Guadalajara. Me gustan el backend y la nube, y disfruto encontrar formas de automatizar esas tareas que hacemos una y otra vez.',
-}
+export const about = "Hi ! I'm Hugo Eliezer Trejo, I love cloud, IA and rock n' roll !;)"
 
 export const experience = [
   {

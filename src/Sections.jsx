@@ -91,7 +91,7 @@ const Section = ({ id, children, className = '', padding = 'py-20 sm:py-24' }) =
 function About() {
   const { about, ui } = useContent()
   return (
-    <section id="about" className="mx-auto max-w-6xl px-4 pt-6 pb-4 sm:px-6 sm:pt-10">
+    <section id="about" lang="en" className="mx-auto max-w-6xl px-4 pt-6 pb-4 sm:px-6 sm:pt-10">
       <Heading zone="ABOUT ZONE" title={ui.titles.about} />
       <p ref={reveal} className="reveal mt-5 max-w-3xl text-base leading-relaxed text-[#bec7df] sm:text-lg">
         {about}
