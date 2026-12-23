@@ -118,8 +118,7 @@ export const experience = [
   {
     title: { en: 'Software Engineering Intern', es: 'Software Engineering Intern' },
     org: 'IBM',
-    badge: { en: 'Incoming', es: 'Próximo' },
-    date: { en: 'Starting Jan 2027', es: 'Inicio ene 2027' },
+    date: { en: 'January 2027 – Present', es: 'Enero 2027 – Actualidad' },
     place: { en: 'Guadalajara, Jalisco, Mexico', es: 'Guadalajara, Jalisco, México' },
     focus: { en: 'Cloud Infrastructure', es: 'Infraestructura Cloud' },
     points: [],
@@ -163,7 +162,7 @@ export const education = {
   degree: { en: 'Computer Systems Engineering', es: 'Ingeniería en Sistemas Computacionales' },
   school: 'Universidad de Guadalajara',
   logo: '/media/udg.png',
-  campus: 'CUTonalá',
+  campus: { en: 'CUTonalá Campus', es: 'Campus CUTonalá' },
   date: '2024–2028',
   semester: { en: '7th semester', es: 'Séptimo semestre' },
 }

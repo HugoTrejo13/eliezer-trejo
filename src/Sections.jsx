@@ -125,14 +125,7 @@ function Job({ job, index }) {
   const left = index % 2 === 0
   const card = (
     <div ref={reveal} className="reveal rounded-2xl border-b-4 border-gold bg-surface p-6 shadow-lg shadow-black/20">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="text-xl font-bold">{job.title}</h3>
-        {job.badge && (
-          <span className="rounded-full border border-grass/40 bg-grass/10 px-2.5 py-0.5 text-[11px] font-semibold text-grass">
-            {job.badge}
-          </span>
-        )}
-      </div>
+      <h3 className="text-xl font-bold">{job.title}</h3>
       <p className="mt-1 font-medium text-grass">{job.org}</p>
       <p className="mt-1 text-sm text-muted">{job.place}</p>
       <p className="mt-1 text-sm text-muted md:hidden">{job.date}</p>
@@ -189,7 +182,7 @@ function Education() {
         <img src={education.logo} alt={education.school} width="2038" height="705" loading="lazy" className="h-auto w-48 max-w-full shrink-0" />
         <div>
           <h3 className="text-xl leading-snug font-semibold">{education.degree}</h3>
-          <p className="mt-2 text-sm text-muted">Campus {education.campus} · {education.date} · {education.semester}</p>
+          <p className="mt-2 text-sm text-muted">{education.campus} · {education.date} · {education.semester}</p>
         </div>
       </div>
     </Section>
