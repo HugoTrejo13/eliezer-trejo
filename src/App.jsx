@@ -339,17 +339,17 @@ function Hero({ onCollect, superMode, paused }) {
   return (
     <section
       id="top"
-      className="relative mx-auto grid max-w-6xl items-center gap-4 px-4 pt-28 pb-6 sm:gap-8 sm:px-6 sm:pb-12 lg:min-h-svh lg:grid-cols-[1.1fr_1fr] xl:max-w-none xl:grid-cols-[36rem_1fr] xl:pt-24 xl:pr-0 xl:pb-0 xl:pl-[calc(50%-34.5rem)]"
+      className="relative mx-auto grid max-w-6xl items-center gap-2 px-4 pt-28 pb-6 sm:gap-8 sm:px-6 sm:pb-12 lg:min-h-svh lg:grid-cols-[1.1fr_1fr] xl:max-w-none xl:grid-cols-[36rem_1fr] xl:pt-24 xl:pr-0 xl:pb-0 xl:pl-[calc(50%-34.5rem)]"
     >
-      <div className="flex gap-5">
-        <div className="hidden flex-col items-center sm:flex" aria-hidden="true">
+      <div className="flex justify-center gap-5 lg:justify-start">
+        <div className="hidden flex-col items-center lg:flex" aria-hidden="true">
           <RailRing onCollect={onCollect} />
           <span className="h-64 w-1 bg-gradient-to-b from-sonic to-transparent" />
         </div>
 
-        <div className="min-w-0">
+        <div className="min-w-0 text-center lg:text-left">
           {/* Como César pero invertido: saludo dorado (como los anillos) y el nombre completo con letras tipo logo de Sonic */}
-          <h1 className="text-[min(11vw,2.6rem)] font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-[min(6.2vw,4.5rem)]">
+          <h1 className="text-[clamp(2rem,11vw,3rem)] font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-[min(6.2vw,4.5rem)]">
             <span className="text-gold">{ui.hello}</span>{' '}
             <span className="sonic-letters">
               Hugo
@@ -359,11 +359,11 @@ function Hero({ onCollect, superMode, paused }) {
           </h1>
           <p className="ribbon mt-4 max-w-[min(100%,16rem)] text-center text-[0.5625rem] text-balance sm:max-w-[min(100%,24rem)] sm:text-[0.625rem]">{profile.role}</p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3 max-sm:text-sm">
+          <div className="mx-auto mt-6 grid max-w-xs grid-cols-2 items-center gap-3 max-sm:text-sm lg:mx-0 lg:mt-8 lg:flex lg:max-w-none lg:flex-wrap">
             <a href="#projects" className="rounded-xl bg-gold px-4 py-3 sm:px-5 font-semibold text-bg transition hover:brightness-110">{ui.viewProjects}</a>
             <a href="#contact" className="rounded-xl border border-line px-4 py-3 sm:px-5 font-semibold transition hover:border-grass hover:text-grass">{ui.contactMe}</a>
           </div>
-          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted sm:gap-x-5">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted sm:gap-x-5 lg:justify-start">
             <a href={profile.github} target="_blank" rel="noreferrer" className="transition-colors hover:text-ink">GitHub</a>
             <span className="hidden text-line sm:inline" aria-hidden="true">/</span>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" className="transition-colors hover:text-ink">LinkedIn</a>
